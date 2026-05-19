@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Prévia do Resultado do Google | Ferramenta Ninja",
 	description:
 		"Visualize como seu site aparece nos resultados de busca do Google antes de publicar. Simule o snippet com título, meta descrição e URL em tempo real.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Pr%C3%A9via%20do%20Resultado%20do%20Google%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Pr%C3%A9via%20do%20Resultado%20do%20Google%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

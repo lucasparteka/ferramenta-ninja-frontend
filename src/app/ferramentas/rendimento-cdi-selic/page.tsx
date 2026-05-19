@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Calculadora de Rendimento CDI e Selic | Ferramenta Ninja",
 	description:
 		"Simule rendimento de CDB, LCI, LCA, Tesouro Selic e prefixados. Considera IR regressivo e IOF para cálculo do rendimento líquido.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Calculadora%20de%20Rendimento%20CDI%20e%20Selic%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"rendimento cdi",
 		"calculadora cdb",
@@ -14,6 +23,13 @@ export const metadata: Metadata = {
 		"rendimento liquido",
 		"ir regressivo",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Calculadora%20de%20Rendimento%20CDI%20e%20Selic%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

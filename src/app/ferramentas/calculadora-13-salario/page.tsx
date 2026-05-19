@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Calculadora de 13º Salário 2026 | Ferramenta Ninja",
 	description:
 		"Calcule o 13º salário com tabelas INSS e IRRF 2026 atualizadas. Veja o valor das duas parcelas e os descontos.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Calculadora%20de%2013%C2%BA%20Sal%C3%A1rio%202026%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"calculadora 13 salario",
 		"décimo terceiro 2026",
@@ -14,6 +23,13 @@ export const metadata: Metadata = {
 		"calculo 13 salario",
 		"primeira parcela 13",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Calculadora%20de%2013%C2%BA%20Sal%C3%A1rio%202026%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

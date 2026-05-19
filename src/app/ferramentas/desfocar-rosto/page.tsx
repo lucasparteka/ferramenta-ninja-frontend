@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Borrador de Rosto Online Grátis | Ferramenta Ninja",
 	description:
 		"Borre rostos em fotos automaticamente no navegador. Detecção automática com IA, processamento local — suas imagens não são enviadas a servidores.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Borrador%20de%20Rosto%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Borrador%20de%20Rosto%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 const faq = [
@@ -107,9 +123,7 @@ export default function DesfocarRostoPage() {
 			toolHref="/ferramentas/desfocar-rosto"
 			title="Borrador de Rosto"
 			description="Detecte e borre rostos em fotos automaticamente. Desfoque ou pixelização, ajuste a intensidade e baixe o resultado. 100% no navegador."
-			relatedTools={
-				<RelatedTools currentHref="/ferramentas/desfocar-rosto" />
-			}
+			relatedTools={<RelatedTools currentHref="/ferramentas/desfocar-rosto" />}
 			extraContent={<SeoContent />}
 			faq={faq}
 		>

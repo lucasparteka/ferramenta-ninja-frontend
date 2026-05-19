@@ -74,7 +74,7 @@ export function ExecutivoTemplate({
 			>
 				{data.photoUrl ? (
 					// biome-ignore lint/performance/noImgElement: .
-<img
+					<img
 						src={data.photoUrl}
 						alt={data.name}
 						className="size-18 rounded-full object-cover border-2 border-white/25 shrink-0"
@@ -119,9 +119,7 @@ export function ExecutivoTemplate({
 				{hasSummary && (
 					<section className="section">
 						<SectionTitle title="Perfil Profissional" />
-						<p className="text-sm leading-relaxed opacity-90">
-							{data.summary}
-						</p>
+						<p className="text-sm leading-relaxed opacity-90">{data.summary}</p>
 					</section>
 				)}
 				{hasExperiences && (

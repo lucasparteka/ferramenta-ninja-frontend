@@ -147,7 +147,8 @@ export function calculateTermination(
 		input.thirteenthAlreadyPaid && showProportional13
 			? Math.min(round2(salary / 2), thirteenthProportional)
 			: 0;
-	const effectiveThirteenth = thirteenthProportional - thirteenthAdvanceDeduction;
+	const effectiveThirteenth =
+		thirteenthProportional - thirteenthAdvanceDeduction;
 
 	const expiredVacation = showExpiredVac ? round2(salary) : 0;
 	const expiredVacationOneThird = showExpiredVac ? round2(salary / 3) : 0;

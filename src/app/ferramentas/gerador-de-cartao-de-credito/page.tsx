@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Gerador de Cartão de Crédito Online Grátis | Ferramenta Ninja",
 	description:
 		"Gere números de cartão de crédito válidos para testes com Visa, Mastercard, American Express, Elo e Hipercard. Os números gerados não pertencem a cartões reais. Ferramenta gratuita, sem cadastro.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Gerador%20de%20Cart%C3%A3o%20de%20Cr%C3%A9dito%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"gerador de cartão de crédito",
 		"cartão de crédito para testes",
@@ -15,6 +24,13 @@ export const metadata: Metadata = {
 		"mastercard teste",
 		"luhn",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Gerador%20de%20Cart%C3%A3o%20de%20Cr%C3%A9dito%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

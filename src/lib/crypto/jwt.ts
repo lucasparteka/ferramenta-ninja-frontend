@@ -33,8 +33,14 @@ export function decodeJWT(token: string): JWTResult {
 	}
 
 	try {
-		const header = JSON.parse(base64UrlDecode(parts[0])) as Record<string, unknown>;
-		const payload = JSON.parse(base64UrlDecode(parts[1])) as Record<string, unknown>;
+		const header = JSON.parse(base64UrlDecode(parts[0])) as Record<
+			string,
+			unknown
+		>;
+		const payload = JSON.parse(base64UrlDecode(parts[1])) as Record<
+			string,
+			unknown
+		>;
 
 		const exp = typeof payload.exp === "number" ? payload.exp : null;
 		const iat = typeof payload.iat === "number" ? payload.iat : null;
@@ -52,7 +58,8 @@ export function decodeJWT(token: string): JWTResult {
 	} catch {
 		return {
 			valid: false,
-			error: "Não foi possível decodificar o token. Verifique se é um JWT válido.",
+			error:
+				"Não foi possível decodificar o token. Verifique se é um JWT válido.",
 		};
 	}
 }

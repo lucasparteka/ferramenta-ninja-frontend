@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Gerador de Código de Barras Online Grátis | Ferramenta Ninja",
 	description:
 		"Gere códigos de barras EAN-13, UPC-A, EAN-8, CODE 128, CODE 39 e ITF-14 online. Baixe em SVG. Ferramenta gratuita, sem cadastro.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Gerador%20de%20C%C3%B3digo%20de%20Barras%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Gerador%20de%20C%C3%B3digo%20de%20Barras%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

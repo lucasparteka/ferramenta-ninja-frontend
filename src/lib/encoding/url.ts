@@ -1,4 +1,7 @@
-export function encodeURL(text: string, mode: "component" | "full" = "component"): string {
+export function encodeURL(
+	text: string,
+	mode: "component" | "full" = "component",
+): string {
 	if (mode === "full") {
 		return encodeURI(text);
 	}

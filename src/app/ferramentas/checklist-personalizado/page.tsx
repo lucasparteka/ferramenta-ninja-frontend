@@ -22,6 +22,21 @@ export const metadata: Metadata = {
 		title: "Checklist Personalizado para Imprimir | Ferramenta Ninja",
 		description:
 			"Crie checklists personalizados com templates prontos. Exporte em PDF ou PNG, pronto para imprimir. Sem cadastro, sem instalação.",
+
+		images: [
+			{
+				url: `/api/og?title=Checklist%20Personalizado%20para%20Imprimir%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Checklist%20Personalizado%20para%20Imprimir%20%7C%20Ferramenta%20Ninja`,
+		],
 	},
 };
 

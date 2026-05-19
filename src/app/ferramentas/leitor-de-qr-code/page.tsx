@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Leitor de QR Code Online Grátis | Ferramenta Ninja",
 	description:
 		"Leia e decodifique QR Codes a partir de imagens no seu computador. Suporte a PNG, JPG, WebP e mais. Processamento local, sem envio de dados.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Leitor%20de%20QR%20Code%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Leitor%20de%20QR%20Code%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

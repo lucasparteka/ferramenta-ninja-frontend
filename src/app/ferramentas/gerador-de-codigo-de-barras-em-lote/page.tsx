@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Gerador de Código de Barras em Lote Online Grátis | Ferramenta Ninja",
 	description:
 		"Gere vários códigos de barras de uma vez. Cole uma lista de valores e baixe cada código em SVG. EAN-13, CODE 128 e mais. Gratuito, sem cadastro.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Gerador%20de%20C%C3%B3digo%20de%20Barras%20em%20Lote%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Gerador%20de%20C%C3%B3digo%20de%20Barras%20em%20Lote%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

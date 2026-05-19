@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Conversor de Código Binário Online Grátis | Ferramenta Ninja",
 	description:
 		"Converta texto para código binário e código binário para texto. Suporte a UTF-8 e todos os caracteres. Ferramenta gratuita, sem cadastro.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Conversor%20de%20C%C3%B3digo%20Bin%C3%A1rio%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Conversor%20de%20C%C3%B3digo%20Bin%C3%A1rio%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

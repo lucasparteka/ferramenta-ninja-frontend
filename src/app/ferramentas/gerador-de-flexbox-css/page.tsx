@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Gerador de Flexbox CSS Online Grátis | Ferramenta Ninja",
 	description:
 		"Experimente flex-direction, justify-content, align-items e outras propriedades do Flexbox com preview em tempo real e código CSS pronto para copiar.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Gerador%20de%20Flexbox%20CSS%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"flexbox css",
 		"gerador de flexbox",
@@ -16,6 +25,13 @@ export const metadata: Metadata = {
 		"align items",
 		"flex direction",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Gerador%20de%20Flexbox%20CSS%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

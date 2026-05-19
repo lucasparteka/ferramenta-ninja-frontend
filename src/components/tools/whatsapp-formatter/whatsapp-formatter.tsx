@@ -177,7 +177,12 @@ export function WhatsAppFormatter() {
 
 			<StatusBar
 				items={[
-					{ label: "", value: "Em tempo real", mono: false, variant: "success" },
+					{
+						label: "",
+						value: "Em tempo real",
+						mono: false,
+						variant: "success",
+					},
 					{ label: "", value: `${whatsAppText.length} caracteres`, mono: true },
 				]}
 			/>

@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Paleta de Cores Online Grátis | Ferramenta Ninja",
 	description:
 		"Gere paletas de cores harmônicas a partir de uma cor base. Complementar, análoga, triádica e monocromática. Ferramenta gratuita para designers e desenvolvedores.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Paleta%20de%20Cores%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Paleta%20de%20Cores%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 const faq = [

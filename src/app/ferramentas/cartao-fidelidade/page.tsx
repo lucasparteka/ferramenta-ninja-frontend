@@ -23,6 +23,21 @@ export const metadata: Metadata = {
 		title: "Criador de Cartão Fidelidade para Imprimir | Ferramenta Ninja",
 		description:
 			"Crie cartões fidelidade personalizados gratuitamente. Templates para barbearia, cafeteria, restaurante e mais. Exporte em PNG pronto para imprimir.",
+
+		images: [
+			{
+				url: `/api/og?title=Criador%20de%20Cart%C3%A3o%20Fidelidade%20para%20Imprimir%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Criador%20de%20Cart%C3%A3o%20Fidelidade%20para%20Imprimir%20%7C%20Ferramenta%20Ninja`,
+		],
 	},
 };
 

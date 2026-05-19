@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Calculadora de Rescisão Trabalhista 2026 | Ferramenta Ninja",
 	description:
 		"Calcule verbas rescisórias: saldo de salário, aviso prévio, 13º proporcional, férias, multa do FGTS e descontos de INSS e IRRF.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Calculadora%20de%20Rescis%C3%A3o%20Trabalhista%202026%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"calculadora rescisao",
 		"verbas rescisorias",
@@ -14,6 +23,13 @@ export const metadata: Metadata = {
 		"aviso previo proporcional",
 		"calculo rescisao trabalhista",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Calculadora%20de%20Rescis%C3%A3o%20Trabalhista%202026%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

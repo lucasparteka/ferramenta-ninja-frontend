@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Extrair Cores de Imagem Online Grátis | Ferramenta Ninja",
 	description:
 		"Extraia a paleta de cores dominante de qualquer imagem. Obtenha HEX, RGB e HSL copiáveis. Clique em qualquer ponto para capturar a cor exata. 100% no navegador.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Extrair%20Cores%20de%20Imagem%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Extrair%20Cores%20de%20Imagem%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {
@@ -31,9 +47,10 @@ function SeoContent() {
 				</h2>
 				<div className="space-y-3">
 					<p>
-						Nossa ferramenta utiliza o algoritmo <strong className="text-foreground">Median Cut</strong>, uma
-						técnica de quantização de cores que divide o espaço de cores em
-						grupos e retorna a cor média de cada grupo:
+						Nossa ferramenta utiliza o algoritmo{" "}
+						<strong className="text-foreground">Median Cut</strong>, uma técnica
+						de quantização de cores que divide o espaço de cores em grupos e
+						retorna a cor média de cada grupo:
 					</p>
 					<ol className="list-decimal space-y-2 pl-6">
 						<li>
@@ -60,10 +77,16 @@ function SeoContent() {
 					Para que serve extrair cores de uma imagem?
 				</h2>
 				<ul className="list-disc space-y-2 pl-6">
-					<li>Criar paletas de cores para projetos de design a partir de referências visuais</li>
+					<li>
+						Criar paletas de cores para projetos de design a partir de
+						referências visuais
+					</li>
 					<li>Identificar as cores de uma marca a partir de um logotipo</li>
 					<li>Desenvolver temas e esquemas de cores consistentes</li>
-					<li>Capturar uma cor específica de uma foto para usar em CSS, Figma ou outras ferramentas</li>
+					<li>
+						Capturar uma cor específica de uma foto para usar em CSS, Figma ou
+						outras ferramentas
+					</li>
 					<li>Analisar a composição cromática de uma imagem</li>
 				</ul>
 			</section>
@@ -78,8 +101,8 @@ function SeoContent() {
 							A imagem é enviada para algum servidor?
 						</h3>
 						<p>
-							Não. Todo o processamento acontece diretamente no seu navegador via
-							Canvas API. Sua imagem nunca sai do seu dispositivo.
+							Não. Todo o processamento acontece diretamente no seu navegador
+							via Canvas API. Sua imagem nunca sai do seu dispositivo.
 						</p>
 					</div>
 					<div>
@@ -87,9 +110,9 @@ function SeoContent() {
 							Quais formatos de imagem são suportados?
 						</h3>
 						<p>
-							A ferramenta suporta os formatos mais comuns: PNG, JPG/JPEG e WebP.
-							Imagens com transparência (canal alpha) também são aceitas — pixels
-							transparentes são automaticamente ignorados na extração.
+							A ferramenta suporta os formatos mais comuns: PNG, JPG/JPEG e
+							WebP. Imagens com transparência (canal alpha) também são aceitas —
+							pixels transparentes são automaticamente ignorados na extração.
 						</p>
 					</div>
 					<div>
@@ -106,9 +129,9 @@ function SeoContent() {
 							Como capturar a cor de um ponto específico da imagem?
 						</h3>
 						<p>
-							Após carregar a imagem, clique em qualquer ponto do canvas central.
-							A cor exata daquele pixel será exibida no painel direito em formato
-							HEX, RGB e HSL.
+							Após carregar a imagem, clique em qualquer ponto do canvas
+							central. A cor exata daquele pixel será exibida no painel direito
+							em formato HEX, RGB e HSL.
 						</p>
 					</div>
 				</div>

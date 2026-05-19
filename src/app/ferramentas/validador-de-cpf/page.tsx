@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Validador de CPF Online Grátis | Ferramenta Ninja",
 	description:
 		"Valide qualquer CPF online de forma instantânea. Aceita CPF com ou sem formatação. Validação feita no navegador, sem enviar dados a servidores.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Validador%20de%20CPF%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Validador%20de%20CPF%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {
@@ -53,16 +69,12 @@ function SeoContent() {
 						processá-lo em um formulário ou sistema.
 					</p>
 					<p>
-						<strong className="text-foreground">
-							Testes de QA:
-						</strong>{" "}
-						equipes de qualidade usam validadores para checar se os CPFs gerados
-						para testes passam corretamente pelas regras de negócio.
+						<strong className="text-foreground">Testes de QA:</strong> equipes
+						de qualidade usam validadores para checar se os CPFs gerados para
+						testes passam corretamente pelas regras de negócio.
 					</p>
 					<p>
-						<strong className="text-foreground">
-							Diagnóstico de erros:
-						</strong>{" "}
+						<strong className="text-foreground">Diagnóstico de erros:</strong>{" "}
 						quando um sistema rejeita um CPF, use o validador para confirmar se
 						o problema é o formato, os dígitos verificadores ou uma sequência
 						inválida.
@@ -89,10 +101,10 @@ function SeoContent() {
 							Um CPF válido pertence a alguém?
 						</h3>
 						<p>
-							Não necessariamente. Um CPF pode ser matematicamente válido (passar
-							nos dígitos verificadores) sem estar cadastrado na Receita Federal.
-							Este validador verifica apenas a estrutura matemática, não consulta
-							nenhuma base de dados.
+							Não necessariamente. Um CPF pode ser matematicamente válido
+							(passar nos dígitos verificadores) sem estar cadastrado na Receita
+							Federal. Este validador verifica apenas a estrutura matemática,
+							não consulta nenhuma base de dados.
 						</p>
 					</div>
 					<div>
@@ -127,7 +139,9 @@ export default function ValidadorDeCpfPage() {
 			toolHref="/ferramentas/validador-de-cpf"
 			title="Validador de CPF Online Grátis"
 			description="Valide qualquer CPF instantaneamente. Aceita CPF com ou sem formatação. A validação verifica os dígitos verificadores seguindo o algoritmo oficial da Receita Federal."
-			relatedTools={<RelatedTools currentHref="/ferramentas/validador-de-cpf" />}
+			relatedTools={
+				<RelatedTools currentHref="/ferramentas/validador-de-cpf" />
+			}
 			extraContent={<SeoContent />}
 		>
 			<CpfValidator />

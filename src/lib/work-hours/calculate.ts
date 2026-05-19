@@ -55,10 +55,12 @@ export function calculateWeek(entries: DayEntry[]): WeekResult {
 	const days = entries.map(calculateDay);
 	const weeklyTotalMinutes = days.reduce((acc, d) => acc + d.totalMinutes, 0);
 	const daysWorked = days.filter((d) => d.totalMinutes > 0).length;
-	const dailyAverageMinutes = daysWorked > 0 ? Math.round(weeklyTotalMinutes / daysWorked) : 0;
-	const monthlyEstimateMinutes = daysWorked > 0
-		? Math.round((weeklyTotalMinutes / daysWorked) * 21.67 * daysWorked / 5)
-		: 0;
+	const dailyAverageMinutes =
+		daysWorked > 0 ? Math.round(weeklyTotalMinutes / daysWorked) : 0;
+	const monthlyEstimateMinutes =
+		daysWorked > 0
+			? Math.round(((weeklyTotalMinutes / daysWorked) * 21.67 * daysWorked) / 5)
+			: 0;
 
 	return {
 		days,

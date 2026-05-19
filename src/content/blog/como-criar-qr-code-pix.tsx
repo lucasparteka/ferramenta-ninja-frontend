@@ -27,9 +27,9 @@ function PostBody() {
 				Você está atendendo um cliente, ele pergunta como vai pagar e você
 				precisa passar sua chave PIX verbalmente, e ele ainda digita errado na
 				primeira tentativa. É uma cena comum. O QR Code PIX resolve isso de
-				forma simples: você gera uma imagem, o cliente aponta o celular, confirma
-				o valor e pronto. Sem chave digitada na mão, sem erro de número de
-				telefone.
+				forma simples: você gera uma imagem, o cliente aponta o celular,
+				confirma o valor e pronto. Sem chave digitada na mão, sem erro de número
+				de telefone.
 			</p>
 			<p>
 				Mas muita gente ainda não sabe como gerar esse código, qual a diferença
@@ -54,17 +54,17 @@ function PostBody() {
 			</p>
 			<p>
 				A tecnologia segue o padrão EMVCo, o mesmo dos QR Codes de cartão de
-				débito e crédito no mundo todo. O Banco Central definiu as regras de como
-				o payload, ou seja, o conteúdo codificado na imagem, deve ser estruturado. Por
-				isso, qualquer banco ou carteira digital consegue ler o QR de qualquer
-				outro banco.
+				débito e crédito no mundo todo. O Banco Central definiu as regras de
+				como o payload, ou seja, o conteúdo codificado na imagem, deve ser
+				estruturado. Por isso, qualquer banco ou carteira digital consegue ler o
+				QR de qualquer outro banco.
 			</p>
 
 			<h2 className={H2}>O que você precisa ter antes de gerar o QR</h2>
 			<p>
 				Para criar um QR Code PIX, você precisa ter uma chave PIX cadastrada em
-				alguma instituição financeira. A chave é o identificador que associa o QR
-				ao seu CPF ou CNPJ no sistema do Banco Central.
+				alguma instituição financeira. A chave é o identificador que associa o
+				QR ao seu CPF ou CNPJ no sistema do Banco Central.
 			</p>
 			<p>Existem quatro tipos de chave disponíveis:</p>
 			<table className={TABLE}>
@@ -140,8 +140,8 @@ function PostBody() {
 			<p>
 				É indicado para e-commerce, sistemas de gestão e negócios que precisam
 				rastrear cada pagamento individualmente. A limitação é que ele não pode
-				ser gerado manualmente: para isso você precisa de acesso à API PIX de uma
-				instituição financeira ou de uma plataforma de cobrança integrada.
+				ser gerado manualmente: para isso você precisa de acesso à API PIX de
+				uma instituição financeira ou de uma plataforma de cobrança integrada.
 			</p>
 			<p>
 				Para a maioria dos autônomos e pequenos negócios, o QR estático já
@@ -200,7 +200,8 @@ function PostBody() {
 			<p>
 				Antes de compartilhar com clientes, escaneie o QR com o aplicativo do
 				seu próprio banco. Confirme que o nome do beneficiário e as informações
-				aparecem corretamente. Não finalize o pagamento, apenas verifique os dados.
+				aparecem corretamente. Não finalize o pagamento, apenas verifique os
+				dados.
 			</p>
 
 			<h2 className={H2}>Como usar o QR Code PIX no dia a dia</h2>
@@ -268,10 +269,9 @@ function PostBody() {
 			<p>
 				<strong>Errado:</strong> usar uma chave que não está mais ativa ou foi
 				portada para outra conta.
-				<br />
-				O pagamento pode ir para a conta errada ou simplesmente não funcionar.
-				Sempre verifique no app do banco se a chave está ativa antes de gerar o
-				QR.
+				<br />O pagamento pode ir para a conta errada ou simplesmente não
+				funcionar. Sempre verifique no app do banco se a chave está ativa antes
+				de gerar o QR.
 			</p>
 			<p>
 				<strong>Errado:</strong> colocar um nome de beneficiário diferente do
@@ -330,8 +330,8 @@ function PostBody() {
 			<p>
 				Para pessoas físicas, o recebimento via PIX é gratuito. Para pessoas
 				jurídicas, algumas instituições cobram por transação recebida,
-				geralmente com valores bem baixos. Vale verificar as condições da sua conta
-				PJ.
+				geralmente com valores bem baixos. Vale verificar as condições da sua
+				conta PJ.
 			</p>
 
 			<h3 className={H3}>
@@ -349,8 +349,9 @@ function PostBody() {
 			<p>
 				São representações diferentes do mesmo conteúdo. O QR Code é a versão
 				visual, escaneada com a câmera. O PIX copia e cola é a versão em texto:
-				aquela sequência longa de caracteres que você cola no app do banco. Ambos contêm
-				as mesmas informações e podem ser gerados juntos na mesma ferramenta.
+				aquela sequência longa de caracteres que você cola no app do banco.
+				Ambos contêm as mesmas informações e podem ser gerados juntos na mesma
+				ferramenta.
 			</p>
 
 			<h2 className={H2}>Gere seu QR Code PIX agora</h2>

@@ -10,7 +10,10 @@ export async function GET(req: NextRequest) {
 	const res = await fetch(url, { next: { revalidate: 3600 } });
 
 	if (!res.ok) {
-		return NextResponse.json({ error: "Thumbnail não encontrada" }, { status: 404 });
+		return NextResponse.json(
+			{ error: "Thumbnail não encontrada" },
+			{ status: 404 },
+		);
 	}
 
 	const blob = await res.blob();

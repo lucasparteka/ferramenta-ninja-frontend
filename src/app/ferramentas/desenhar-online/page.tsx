@@ -22,6 +22,21 @@ export const metadata: Metadata = {
 		title: "Desenhar Online Grátis (Tipo Paint) | Ferramenta Ninja",
 		description:
 			"Desenhe online grátis direto no navegador. Lápis, borracha, formas, cores e exportação em PNG. Sem instalação.",
+
+		images: [
+			{
+				url: `/api/og?title=Desenhar%20Online%20Gr%C3%A1tis%20(Tipo%20Paint)%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Desenhar%20Online%20Gr%C3%A1tis%20(Tipo%20Paint)%20%7C%20Ferramenta%20Ninja`,
+		],
 	},
 };
 

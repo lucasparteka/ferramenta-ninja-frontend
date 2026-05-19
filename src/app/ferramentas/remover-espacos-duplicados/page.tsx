@@ -7,11 +7,27 @@ export const metadata: Metadata = {
 	title: "Remover Espaços Duplicados do Texto Online | Ferramenta Ninja",
 	description:
 		"Remova espaços duplicados e normalize seu texto automaticamente. Ideal para limpar textos copiados de PDFs, Word ou planilhas.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Remover%20Espa%C3%A7os%20Duplicados%20do%20Texto%20Online%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"remover espacos duplicados",
 		"tirar espacos extras texto",
 		"normalizar espacos texto",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Remover%20Espa%C3%A7os%20Duplicados%20do%20Texto%20Online%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

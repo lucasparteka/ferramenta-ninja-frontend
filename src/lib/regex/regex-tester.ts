@@ -38,7 +38,10 @@ export type HighlightRange = {
 	matchIndex: number;
 };
 
-export const FLAG_DESCRIPTIONS: Record<keyof RegexFlags, { label: string; description: string }> = {
+export const FLAG_DESCRIPTIONS: Record<
+	keyof RegexFlags,
+	{ label: string; description: string }
+> = {
 	g: { label: "g", description: "global — todos os matches" },
 	i: { label: "i", description: "insensível a maiúsculas" },
 	m: { label: "m", description: "multilinha (^ e $ por linha)" },
@@ -95,7 +98,10 @@ export function testRegex(
 
 		if (flags.g || flags.y) {
 			let match: RegExpExecArray | null;
-			while (matches.length < MAX_MATCHES && (match = regex.exec(testString)) !== null) {
+			while (
+				matches.length < MAX_MATCHES &&
+				(match = regex.exec(testString)) !== null
+			) {
 				matches.push({
 					fullMatch: match[0],
 					index: match.index,
@@ -118,10 +124,21 @@ export function testRegex(
 			}
 		}
 
-		return { valid: true, matches, totalMatches: matches.length, flags: flagStr };
+		return {
+			valid: true,
+			matches,
+			totalMatches: matches.length,
+			flags: flagStr,
+		};
 	} catch (e) {
 		const error = e instanceof Error ? e.message : "Expressão inválida";
-		return { valid: false, error, matches: [], totalMatches: 0, flags: flagStr };
+		return {
+			valid: false,
+			error,
+			matches: [],
+			totalMatches: 0,
+			flags: flagStr,
+		};
 	}
 }
 

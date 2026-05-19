@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Gerador de QR Code PIX | Ferramenta Ninja",
 	description:
 		"Crie QR codes PIX gratuitos e válidos para pagamento. Suporte a CPF, CNPJ, celular, e-mail e chave aleatória. Padrão EMV do Banco Central.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Gerador%20de%20QR%20Code%20PIX%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"qr code pix",
 		"gerador qr code pix",
@@ -15,6 +24,13 @@ export const metadata: Metadata = {
 		"qr pix pagamento",
 		"qr code pix cnpj cpf",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Gerador%20de%20QR%20Code%20PIX%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 const faq = [

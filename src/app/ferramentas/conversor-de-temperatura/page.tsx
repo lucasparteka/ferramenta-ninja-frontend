@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Conversor de Temperatura Online | Ferramenta Ninja",
 	description:
 		"Converta temperaturas entre Celsius, Fahrenheit e Kelvin em tempo real. Ferramenta gratuita, rápida e fácil de usar.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Conversor%20de%20Temperatura%20Online%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"conversor de temperatura",
 		"celsius para fahrenheit",
@@ -15,6 +24,13 @@ export const metadata: Metadata = {
 		"converter graus",
 		"temperatura online",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Conversor%20de%20Temperatura%20Online%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 const faq = [

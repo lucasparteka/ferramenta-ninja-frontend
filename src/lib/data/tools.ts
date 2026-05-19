@@ -719,9 +719,17 @@ export const categories: ToolCategory[] = [
 			{
 				name: "Decodificador JWT",
 				href: "/ferramentas/decodificador-jwt",
-				description: "Decodifique tokens JWT e visualize header, payload e assinatura",
+				description:
+					"Decodifique tokens JWT e visualize header, payload e assinatura",
 				icon: KeyRound,
-				tags: ["jwt", "json web token", "decodificador", "auth", "segurança", "desenvolvedor"],
+				tags: [
+					"jwt",
+					"json web token",
+					"decodificador",
+					"auth",
+					"segurança",
+					"desenvolvedor",
+				],
 				intent: "analyze",
 				weight: 1,
 			},
@@ -1083,7 +1091,13 @@ export const categories: ToolCategory[] = [
 				description:
 					"Teste expressões regulares com highlighting de matches em tempo real",
 				icon: Regex,
-				tags: ["regex", "regexp", "expressão regular", "desenvolvedor", "programação"],
+				tags: [
+					"regex",
+					"regexp",
+					"expressão regular",
+					"desenvolvedor",
+					"programação",
+				],
 				intent: "analyze",
 				weight: 1,
 			},
@@ -1093,7 +1107,15 @@ export const categories: ToolCategory[] = [
 				description:
 					"Converta entre HEX, RGB, HSL, HSV e CMYK com preview em tempo real",
 				icon: Pipette,
-				tags: ["cor", "hex", "rgb", "hsl", "cmyk", "color converter", "desenvolvedor"],
+				tags: [
+					"cor",
+					"hex",
+					"rgb",
+					"hsl",
+					"cmyk",
+					"color converter",
+					"desenvolvedor",
+				],
 				intent: "convert",
 				weight: 1,
 			},
@@ -1103,7 +1125,14 @@ export const categories: ToolCategory[] = [
 				description:
 					"Verifique se a combinação de texto e fundo passa nos critérios WCAG AA e AAA de acessibilidade",
 				icon: Contrast,
-				tags: ["contraste", "wcag", "acessibilidade", "cores", "design", "a11y"],
+				tags: [
+					"contraste",
+					"wcag",
+					"acessibilidade",
+					"cores",
+					"design",
+					"a11y",
+				],
 				intent: "analyze",
 			},
 			{

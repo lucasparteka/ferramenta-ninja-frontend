@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Calculadora de Porcentagem Online Grátis | Ferramenta Ninja",
 	description:
 		"Calcule porcentagens, variações, aumentos e descontos com 5 calculadoras interativas. Resultados em tempo real, sem cadastro, direto no navegador.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Calculadora%20de%20Porcentagem%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Calculadora%20de%20Porcentagem%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

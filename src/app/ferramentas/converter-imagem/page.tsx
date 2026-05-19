@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Converter Imagem Online Grátis | Ferramenta Ninja",
 	description:
 		"Converta imagens entre PNG, JPEG e WebP online e grátis. Conversão instantânea no navegador, sem upload. Suporte a transparência e controle de qualidade.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Converter%20Imagem%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Converter%20Imagem%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

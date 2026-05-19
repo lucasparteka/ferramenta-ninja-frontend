@@ -5,7 +5,8 @@ export const runtime = "edge";
 
 export function GET(request: NextRequest) {
 	const { searchParams } = new URL(request.url);
-	const title = searchParams.get("title") ?? "Ferramentas Online Gratuitas";
+	const rawTitle = searchParams.get("title") ?? "Ferramentas Online Gratuitas";
+	const title = rawTitle.replace(/ \| Ferramenta Ninja$/, "").trim();
 
 	return new ImageResponse(
 		<div

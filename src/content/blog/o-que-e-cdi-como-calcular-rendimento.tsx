@@ -52,28 +52,28 @@ function PostBody() {
 			</p>
 			<p>
 				A taxa média dessas operações é o que chamamos de taxa DI, ou CDI. Ela é
-				calculada e divulgada todo dia pela B3, que assumiu essa responsabilidade
-				da antiga CETIP.
+				calculada e divulgada todo dia pela B3, que assumiu essa
+				responsabilidade da antiga CETIP.
 			</p>
 			<p>
 				Na prática, o CDI é a referência para quase toda renda fixa do mercado.
 				Quando um banco oferece um CDB a &ldquo;100% do CDI&rdquo;, ele está
-				dizendo que vai pagar exatamente o que o CDI render no período. A 110%, o
-				rendimento é 10% maior que o CDI.
+				dizendo que vai pagar exatamente o que o CDI render no período. A 110%,
+				o rendimento é 10% maior que o CDI.
 			</p>
 
 			<h2 className={H2}>Qual é a taxa CDI hoje (2026)?</h2>
 			<p>
-				Em maio de 2026, o CDI está perto de{" "}
-				<strong>14,40% ao ano</strong>, o que equivale a aproximadamente{" "}
-				<strong>1,09% ao mês</strong>.
+				Em maio de 2026, o CDI está perto de <strong>14,40% ao ano</strong>, o
+				que equivale a aproximadamente <strong>1,09% ao mês</strong>.
 			</p>
 			<p>
 				Essa taxa está bem perto da Selic, que é a taxa básica de juros da
 				economia, definida pelo Banco Central. Em abril de 2026, o Copom (Comitê
 				de Política Monetária) reduziu a Selic para 14,50% ao ano, seguindo um
-				ciclo de cortes graduais que começou em março. Antes disso, a Selic havia
-				ficado em 15% ao ano por quase um ano, o maior patamar em quase 20 anos.
+				ciclo de cortes graduais que começou em março. Antes disso, a Selic
+				havia ficado em 15% ao ano por quase um ano, o maior patamar em quase 20
+				anos.
 			</p>
 			<p>
 				O CDI costuma ficar cerca de 0,10 ponto percentual abaixo da Selic. Isso
@@ -89,8 +89,8 @@ function PostBody() {
 			<p>
 				Quando um investimento rende &ldquo;X% do CDI&rdquo;, isso significa que
 				o retorno será uma porção da taxa CDI do período. A lógica é simples:
-				você multiplica o CDI pelo percentual que o produto oferece, e o resultado
-				é a taxa bruta antes do Imposto de Renda.
+				você multiplica o CDI pelo percentual que o produto oferece, e o
+				resultado é a taxa bruta antes do Imposto de Renda.
 			</p>
 			<p>Com o CDI em 14,40% ao ano:</p>
 			<table className={TABLE}>
@@ -154,13 +154,12 @@ function PostBody() {
 			</ul>
 
 			<h3 className={H3}>Exemplo 2: CDB de 110% do CDI por 12 meses</h3>
-			<p>
-				R$&nbsp;10.000 em um CDB de 110% do CDI pelo mesmo período:
-			</p>
+			<p>R$&nbsp;10.000 em um CDB de 110% do CDI pelo mesmo período:</p>
 			<ul className="list-disc space-y-1 pl-6">
 				<li>i = 14,40% &times; 1,10 = 15,84% ao ano = 0,1584</li>
 				<li>
-					M = 10.000 &times; (1 + 0,1584)^1 = <strong>R$&nbsp;11.584,00 bruto</strong>
+					M = 10.000 &times; (1 + 0,1584)^1 ={" "}
+					<strong>R$&nbsp;11.584,00 bruto</strong>
 				</li>
 				<li>IR = 1.584,00 &times; 20% = R$&nbsp;316,80</li>
 				<li>
@@ -170,9 +169,10 @@ function PostBody() {
 
 			<h2 className={H2}>Tabela de Imposto de Renda sobre renda fixa</h2>
 			<p>
-				O IR na renda fixa funciona como uma tabela regressiva. Quanto mais tempo
-				o dinheiro fica aplicado, menor a alíquota que você paga no resgate. O
-				imposto só incide sobre o rendimento, não sobre o capital investido.
+				O IR na renda fixa funciona como uma tabela regressiva. Quanto mais
+				tempo o dinheiro fica aplicado, menor a alíquota que você paga no
+				resgate. O imposto só incide sobre o rendimento, não sobre o capital
+				investido.
 			</p>
 			<table className={TABLE}>
 				<thead>
@@ -201,14 +201,16 @@ function PostBody() {
 				</tbody>
 			</table>
 			<p>
-				Atenção: se você resgatar nos primeiros 30 dias, além do IR também incide
-				o IOF (Imposto sobre Operações Financeiras). O imposto é cobrado de forma
-				regressiva, dia a dia, e chega a zero no 30º dia. Nos primeiros dias, ele
-				pode consumir boa parte do rendimento, então evite aplicar dinheiro que
-				possa precisar antes desse período.
+				Atenção: se você resgatar nos primeiros 30 dias, além do IR também
+				incide o IOF (Imposto sobre Operações Financeiras). O imposto é cobrado
+				de forma regressiva, dia a dia, e chega a zero no 30º dia. Nos primeiros
+				dias, ele pode consumir boa parte do rendimento, então evite aplicar
+				dinheiro que possa precisar antes desse período.
 			</p>
 			<p>
-				<strong>LCI, LCA e poupança são isentas de IR para pessoa física.</strong>
+				<strong>
+					LCI, LCA e poupança são isentas de IR para pessoa física.
+				</strong>
 			</p>
 
 			<h2 className={H2}>CDI x Poupança: qual rende mais em 2026?</h2>
@@ -219,12 +221,10 @@ function PostBody() {
 			</p>
 			<p>
 				Um investimento a 100% do CDI (14,40% ao ano), com IR de 15% no longo
-				prazo, resulta em aproximadamente <strong>12,24% ao ano líquido</strong>.
-				Isso é cerca de 17% mais rentável do que a poupança.
+				prazo, resulta em aproximadamente <strong>12,24% ao ano líquido</strong>
+				. Isso é cerca de 17% mais rentável do que a poupança.
 			</p>
-			<p>
-				Comparando diretamente com R$&nbsp;10.000 investidos por 24 meses:
-			</p>
+			<p>Comparando diretamente com R$&nbsp;10.000 investidos por 24 meses:</p>
 			<table className={TABLE}>
 				<thead>
 					<tr>
@@ -265,8 +265,8 @@ function PostBody() {
 			<h3 className={H3}>CDB (Certificado de Depósito Bancário)</h3>
 			<p>
 				Emitido por bancos, rende um percentual do CDI. Tem cobertura do FGC até
-				R$&nbsp;250.000 por CPF por instituição. Tributado pelo IR regressivo. Em
-				bancos grandes, o retorno costuma ficar entre 90% e 103% do CDI. Em
+				R$&nbsp;250.000 por CPF por instituição. Tributado pelo IR regressivo.
+				Em bancos grandes, o retorno costuma ficar entre 90% e 103% do CDI. Em
 				bancos menores e fintechs, é comum encontrar de 105% a 120% do CDI.
 			</p>
 
@@ -299,16 +299,28 @@ function PostBody() {
 				justa, é preciso calcular a taxa equivalente líquida:
 			</p>
 			<p>
-				<strong>Taxa equivalente = taxa bruta &times; (1 &minus; alíquota IR)</strong>
+				<strong>
+					Taxa equivalente = taxa bruta &times; (1 &minus; alíquota IR)
+				</strong>
 			</p>
 			<p>Exemplo com prazo de 12 meses (IR de 20%):</p>
 			<ul className="list-disc space-y-1 pl-6">
-				<li>CDB a 100% CDI (14,40% a.a.) = 14,40% &times; 0,80 = <strong>11,52% líquido</strong></li>
-				<li>LCA a 82% CDI (11,81% a.a.) = <strong>11,81% líquido</strong> (isenta)</li>
+				<li>
+					CDB a 100% CDI (14,40% a.a.) = 14,40% &times; 0,80 ={" "}
+					<strong>11,52% líquido</strong>
+				</li>
+				<li>
+					LCA a 82% CDI (11,81% a.a.) = <strong>11,81% líquido</strong> (isenta)
+				</li>
 			</ul>
-			<p>Neste caso, a LCA seria melhor. Para prazos acima de 720 dias (IR de 15%):</p>
+			<p>
+				Neste caso, a LCA seria melhor. Para prazos acima de 720 dias (IR de
+				15%):
+			</p>
 			<ul className="list-disc space-y-1 pl-6">
-				<li>CDB a 100% CDI = 14,40% &times; 0,85 = <strong>12,24% líquido</strong></li>
+				<li>
+					CDB a 100% CDI = 14,40% &times; 0,85 = <strong>12,24% líquido</strong>
+				</li>
 				<li>LCA a 85% CDI (12,24% a.a.) = exatamente o ponto de equilíbrio</li>
 			</ul>
 			<p>
@@ -324,8 +336,8 @@ function PostBody() {
 			<p>
 				O juro real é o quanto o investimento rende acima da inflação. Com o CDI
 				em 14,40% e o IPCA em 4,39%, o juro real bruto chega a cerca de{" "}
-				<strong>10,0% ao ano</strong>, um dos maiores patamares entre as economias
-				relevantes do mundo.
+				<strong>10,0% ao ano</strong>, um dos maiores patamares entre as
+				economias relevantes do mundo.
 			</p>
 			<p>
 				Na prática, quem investe em renda fixa ligada ao CDI está vendo seu
@@ -336,8 +348,8 @@ function PostBody() {
 
 			<h2 className={H2}>O que acontece com o CDI quando a Selic cai?</h2>
 			<p>
-				O CDI acompanha a Selic de perto. Se o Banco Central continuar o ciclo de
-				cortes iniciado em 2026, o CDI vai cair junto.
+				O CDI acompanha a Selic de perto. Se o Banco Central continuar o ciclo
+				de cortes iniciado em 2026, o CDI vai cair junto.
 			</p>
 			<p>
 				Isso afeta todos os investimentos pós-fixados: CDB, LCI, LCA, Tesouro
@@ -348,7 +360,8 @@ function PostBody() {
 			</p>
 			<p>
 				Para quem não quer se preocupar com isso, os produtos pós-fixados seguem
-				sendo válidos, porque acompanham automaticamente a taxa vigente no período.
+				sendo válidos, porque acompanham automaticamente a taxa vigente no
+				período.
 			</p>
 
 			<h2 className={H2}>Perguntas frequentes sobre CDI</h2>
@@ -356,9 +369,9 @@ function PostBody() {
 			<h3 className={H3}>O CDI é o mesmo que a Selic?</h3>
 			<p>
 				Não. São índices diferentes. A Selic é a taxa básica de juros definida
-				pelo Banco Central. O CDI é a média das taxas das operações interbancárias.
-				Na prática, o CDI costuma ficar cerca de 0,10 ponto percentual abaixo da
-				Selic.
+				pelo Banco Central. O CDI é a média das taxas das operações
+				interbancárias. Na prática, o CDI costuma ficar cerca de 0,10 ponto
+				percentual abaixo da Selic.
 			</p>
 
 			<h3 className={H3}>Quanto rende &ldquo;1% do CDI&rdquo; ao mês?</h3>
@@ -376,7 +389,9 @@ function PostBody() {
 				CPF por instituição. O Tesouro Selic tem garantia do governo federal.
 			</p>
 
-			<h3 className={H3}>Preciso declarar IR sobre rendimentos atrelados ao CDI?</h3>
+			<h3 className={H3}>
+				Preciso declarar IR sobre rendimentos atrelados ao CDI?
+			</h3>
 			<p>
 				O imposto já é descontado na fonte no momento do resgate. Na declaração
 				anual de IR, você informa os rendimentos isentos e tributados

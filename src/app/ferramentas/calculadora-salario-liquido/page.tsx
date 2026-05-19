@@ -8,6 +8,15 @@ export const metadata: Metadata = {
 	title: "Calculadora de Salário Líquido | Ferramenta Ninja",
 	description:
 		"Calcule seu salário líquido com base no salário bruto, número de dependentes e descontos. Descubra quanto realmente vai para o seu bolso após INSS e IRRF.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Calculadora%20de%20Sal%C3%A1rio%20L%C3%ADquido%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"salário líquido",
 		"calculadora salário",
@@ -16,6 +25,13 @@ export const metadata: Metadata = {
 		"trabalhista",
 		"folha de pagamento",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Calculadora%20de%20Sal%C3%A1rio%20L%C3%ADquido%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

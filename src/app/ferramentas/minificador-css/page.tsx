@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Minificador de CSS, JS e HTML Online Grátis | Ferramenta Ninja",
 	description:
 		"Minifique CSS, JavaScript e HTML online. Reduza o tamanho dos arquivos removendo espaços e comentários. Ferramenta gratuita e sem cadastro.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Minificador%20de%20CSS%2C%20JS%20e%20HTML%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Minificador%20de%20CSS%2C%20JS%20e%20HTML%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 const faq = [

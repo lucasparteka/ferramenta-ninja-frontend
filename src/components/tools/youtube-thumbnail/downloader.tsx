@@ -27,7 +27,9 @@ export function YouTubeThumbnailDownloader() {
 
 	function handleSearch() {
 		if (!videoId) {
-			setError("URL do YouTube inválida. Cole um link como youtube.com/watch?v=... ou youtu.be/...");
+			setError(
+				"URL do YouTube inválida. Cole um link como youtube.com/watch?v=... ou youtu.be/...",
+			);
 			setQualities(null);
 			return;
 		}
@@ -109,7 +111,8 @@ export function YouTubeThumbnailDownloader() {
 						<li>youtube.com/embed/...</li>
 					</ul>
 					<p className="text-[11px] text-muted-foreground/70 pt-2 border-t border-border">
-						As thumbnails são imagens públicas do YouTube. Verifique os direitos autorais antes de uso comercial.
+						As thumbnails são imagens públicas do YouTube. Verifique os direitos
+						autorais antes de uso comercial.
 					</p>
 				</div>
 			}

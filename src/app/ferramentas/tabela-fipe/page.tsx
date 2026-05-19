@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Tabela FIPE Online | Ferramenta Ninja",
 	description:
 		"Consulte o preço médio de carros, motos e caminhões na Tabela FIPE atualizada. Pesquisa por marca, modelo e ano em segundos.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Tabela%20FIPE%20Online%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"tabela fipe",
 		"preço carro fipe",
@@ -14,6 +23,11 @@ export const metadata: Metadata = {
 		"fipe motos",
 		"valor carro usado",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [`/api/og?title=Tabela%20FIPE%20Online%20%7C%20Ferramenta%20Ninja`],
+	},
 };
 
 function SeoContent() {

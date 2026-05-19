@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Converter Timestamp Online Grátis | Ferramenta Ninja",
 	description:
 		"Converta timestamp Unix para data legível e vice-versa. Suporte a segundos e milissegundos. Ferramenta gratuita e sem cadastro.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Converter%20Timestamp%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Converter%20Timestamp%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 const faq = [

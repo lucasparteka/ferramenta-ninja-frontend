@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Calculadora de IMC Online | Ferramenta Ninja",
 	description:
 		"Calcule seu Índice de Massa Corporal (IMC) em segundos. Veja a classificação OMS e a faixa de peso saudável para sua altura.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Calculadora%20de%20IMC%20Online%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"calculadora imc",
 		"índice de massa corporal",
@@ -14,6 +23,13 @@ export const metadata: Metadata = {
 		"peso ideal",
 		"calcular imc",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Calculadora%20de%20IMC%20Online%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

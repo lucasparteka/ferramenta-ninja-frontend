@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Assinatura de Email Profissional — Criar Grátis | Ferramenta Ninja",
 	description:
 		"Crie assinaturas de email profissionais gratuitamente. Templates modernos, com foto, redes sociais e exportação HTML para Gmail, Outlook e Apple Mail.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Assinatura%20de%20Email%20Profissional%20%E2%80%94%20Criar%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Assinatura%20de%20Email%20Profissional%20%E2%80%94%20Criar%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 const faq = [

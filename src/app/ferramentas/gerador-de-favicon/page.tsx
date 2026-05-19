@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Gerador de Favicon Online Grátis | Ferramenta Ninja",
 	description:
 		"Crie favicons gratuitamente a partir de imagem, SVG, texto ou emoji. Gere todos os tamanhos necessários (16x16, 32x32, 180x180, 192x192, 512x512) mais o arquivo .ico e o manifest.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Gerador%20de%20Favicon%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"gerador de favicon",
 		"favicon",
@@ -18,6 +27,13 @@ export const metadata: Metadata = {
 		"apple touch icon",
 		"android chrome icon",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Gerador%20de%20Favicon%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

@@ -36,20 +36,38 @@ export function rawHsvToRgb(h: number, s: number, v: number): RGB {
 	const c = v * s;
 	const hh = h / 60;
 	const x = c * (1 - Math.abs((hh % 2) - 1));
-	let r = 0, g = 0, b = 0;
-	if (hh < 1) { r = c; g = x; }
-	else if (hh < 2) { r = x; g = c; }
-	else if (hh < 3) { g = c; b = x; }
-	else if (hh < 4) { g = x; b = c; }
-	else if (hh < 5) { r = x; b = c; }
-	else { r = c; b = x; }
+	let r = 0,
+		g = 0,
+		b = 0;
+	if (hh < 1) {
+		r = c;
+		g = x;
+	} else if (hh < 2) {
+		r = x;
+		g = c;
+	} else if (hh < 3) {
+		g = c;
+		b = x;
+	} else if (hh < 4) {
+		g = x;
+		b = c;
+	} else if (hh < 5) {
+		r = x;
+		b = c;
+	} else {
+		r = c;
+		b = x;
+	}
 	const m = v - c;
 	return { r: (r + m) * 255, g: (g + m) * 255, b: (b + m) * 255 };
 }
 
 export function rgbToRawHsv(r: number, g: number, b: number): RawHSV {
-	const rn = r / 255, gn = g / 255, bn = b / 255;
-	const max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn);
+	const rn = r / 255,
+		gn = g / 255,
+		bn = b / 255;
+	const max = Math.max(rn, gn, bn),
+		min = Math.min(rn, gn, bn);
 	const d = max - min;
 	let h = 0;
 	if (d !== 0) {
@@ -78,7 +96,9 @@ export function hsvToRgb({ h, s, v }: HSV): RGB {
 }
 
 export function rgbToCmyk({ r, g, b }: RGB): CMYK {
-	const rn = r / 255, gn = g / 255, bn = b / 255;
+	const rn = r / 255,
+		gn = g / 255,
+		bn = b / 255;
 	const k = 1 - Math.max(rn, gn, bn);
 	if (k === 1) return { c: 0, m: 0, y: 0, k: 100 };
 	const denom = 1 - k;
@@ -116,16 +136,20 @@ function srgbLinear(c: number) {
 
 // ---- XYZ D65 ----
 export function rgbToXyz(r: number, g: number, b: number): XYZ {
-	const lr = srgbLinear(r), lg = srgbLinear(g), lb = srgbLinear(b);
+	const lr = srgbLinear(r),
+		lg = srgbLinear(g),
+		lb = srgbLinear(b);
 	return {
 		x: roundTo((lr * 0.4124564 + lg * 0.3575761 + lb * 0.1804375) * 100, 2),
-		y: roundTo((lr * 0.2126729 + lg * 0.7151522 + lb * 0.0721750) * 100, 2),
-		z: roundTo((lr * 0.0193339 + lg * 0.1191920 + lb * 0.9503041) * 100, 2),
+		y: roundTo((lr * 0.2126729 + lg * 0.7151522 + lb * 0.072175) * 100, 2),
+		z: roundTo((lr * 0.0193339 + lg * 0.119192 + lb * 0.9503041) * 100, 2),
 	};
 }
 
 // ---- CIE Lab D65 ----
-const Xn = 95.0489, Yn = 100, Zn = 108.884;
+const Xn = 95.0489,
+	Yn = 100,
+	Zn = 108.884;
 function fLab(t: number) {
 	const d = 6 / 29;
 	return t > d * d * d ? Math.cbrt(t) : t / (3 * d * d) + 4 / 29;
@@ -144,21 +168,32 @@ export function rgbToLab(r: number, g: number, b: number): LAB {
 export function rgbToLch(r: number, g: number, b: number): LCH {
 	const { l, a, b: bb } = rgbToLab(r, g, b);
 	const c = Math.sqrt(a * a + bb * bb);
-	let h = Math.atan2(bb, a) * 180 / Math.PI;
+	let h = (Math.atan2(bb, a) * 180) / Math.PI;
 	if (h < 0) h += 360;
 	return { l: roundTo(l, 1), c: roundTo(c, 1), h: roundTo(h, 1) };
 }
 
 // ---- OKLab ----
 export function rgbToOklab(r: number, g: number, b: number): OKLAB {
-	const lr = srgbLinear(r), lg = srgbLinear(g), lb = srgbLinear(b);
-	const l = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb);
-	const m = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb);
-	const s = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb);
+	const lr = srgbLinear(r),
+		lg = srgbLinear(g),
+		lb = srgbLinear(b);
+	const l = Math.cbrt(
+		0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb,
+	);
+	const m = Math.cbrt(
+		0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb,
+	);
+	const s = Math.cbrt(
+		0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb,
+	);
 	return {
-		L: roundTo((0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s) * 100, 1),
-		a: roundTo(1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s, 3),
-		b: roundTo(0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s, 3),
+		L: roundTo(
+			(0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s) * 100,
+			1,
+		),
+		a: roundTo(1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 3),
+		b: roundTo(0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s, 3),
 	};
 }
 
@@ -167,7 +202,7 @@ export function rgbToOklch(r: number, g: number, b: number): OKLCH {
 	const { L, a, b: bb } = rgbToOklab(r, g, b);
 	const Lraw = L / 100;
 	const c = Math.sqrt(a * a + bb * bb);
-	let h = Math.atan2(bb, a) * 180 / Math.PI;
+	let h = (Math.atan2(bb, a) * 180) / Math.PI;
 	if (h < 0) h += 360;
 	return { L: roundTo(Lraw * 100, 1), c: roundTo(c, 3), h: roundTo(h, 1) };
 }
@@ -241,7 +276,11 @@ export function parseColorInput(model: InputModel, raw: string): RGB | null {
 	try {
 		if (model === "HEX") {
 			let h = s.replace(/^#/, "");
-			if (h.length === 3) h = h.split("").map((c) => c + c).join("");
+			if (h.length === 3)
+				h = h
+					.split("")
+					.map((c) => c + c)
+					.join("");
 			if (!/^[0-9a-fA-F]{6}$/.test(h)) return null;
 			return {
 				r: parseInt(h.slice(0, 2), 16),
@@ -252,13 +291,21 @@ export function parseColorInput(model: InputModel, raw: string): RGB | null {
 		if (model === "RGB") {
 			const [r, g, b] = parseNums(s);
 			if (r == null || g == null || b == null) return null;
-			return { r: clampN(r, 0, 255), g: clampN(g, 0, 255), b: clampN(b, 0, 255) };
+			return {
+				r: clampN(r, 0, 255),
+				g: clampN(g, 0, 255),
+				b: clampN(b, 0, 255),
+			};
 		}
 		if (model === "HSL") {
 			const [h, sat, l] = parseNums(s);
 			if (h == null || sat == null || l == null) return null;
 			const rgb = hslToRgb({ h, s: sat, l });
-			return { r: Math.round(rgb.r), g: Math.round(rgb.g), b: Math.round(rgb.b) };
+			return {
+				r: Math.round(rgb.r),
+				g: Math.round(rgb.g),
+				b: Math.round(rgb.b),
+			};
 		}
 		if (model === "HSV") {
 			const [h, sat, v] = parseNums(s);
@@ -276,7 +323,12 @@ export function parseColorInput(model: InputModel, raw: string): RGB | null {
 	return null;
 }
 
-export function formatForModel(model: InputModel, r: number, g: number, b: number): string {
+export function formatForModel(
+	model: InputModel,
+	r: number,
+	g: number,
+	b: number,
+): string {
 	const rgb = { r: Math.round(r), g: Math.round(g), b: Math.round(b) };
 	if (model === "HEX") return rgbToHex(rgb).toUpperCase();
 	if (model === "RGB") return toRgbString(rgb);

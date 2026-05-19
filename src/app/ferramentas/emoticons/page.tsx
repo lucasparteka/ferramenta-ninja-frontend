@@ -8,6 +8,22 @@ export const metadata: Metadata = {
 	title: "Emoticons para Copiar e Colar | Ferramenta Ninja",
 	description:
 		"Copie emoticons de texto com um clique. Clássicos, kaomoji, rostos e gestos. Ferramenta gratuita, sem cadastro.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Emoticons%20para%20Copiar%20e%20Colar%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Emoticons%20para%20Copiar%20e%20Colar%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 export default function EmoticonsPage() {

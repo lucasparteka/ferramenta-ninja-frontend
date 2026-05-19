@@ -9,6 +9,15 @@ export const metadata: Metadata = {
 	title: "Converter Markdown para HTML Online | Ferramenta Ninja",
 	description:
 		"Converta Markdown para HTML com preview em tempo real. Suporte a tabelas, listas, código e GitHub Flavored Markdown. Exporte ou copie o resultado.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Converter%20Markdown%20para%20HTML%20Online%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"markdown para html",
 		"converter markdown",
@@ -17,6 +26,13 @@ export const metadata: Metadata = {
 		"github flavored markdown",
 		"preview markdown",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Converter%20Markdown%20para%20HTML%20Online%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 const faq = [

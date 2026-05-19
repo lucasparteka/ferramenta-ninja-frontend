@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Calculadora de Horas Trabalhadas Online Grátis | Ferramenta Ninja",
 	description:
 		"Calcule suas horas trabalhadas por dia, semana e mês. Entrada e saída com intervalo, total em horas e minutos, estimativa mensal.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Calculadora%20de%20Horas%20Trabalhadas%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"calculadora de horas trabalhadas",
 		"calcular horas trabalhadas",
@@ -14,6 +23,13 @@ export const metadata: Metadata = {
 		"calcular hora extra",
 		"controle de ponto",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Calculadora%20de%20Horas%20Trabalhadas%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

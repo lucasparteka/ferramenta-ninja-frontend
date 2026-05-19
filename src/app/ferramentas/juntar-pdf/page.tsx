@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Juntar PDF Online Grátis | Ferramenta Ninja",
 	description:
 		"Una múltiplos arquivos PDF em um único documento online e gratuitamente. Processamento local — seus arquivos não são enviados a nenhum servidor.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Juntar%20PDF%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Juntar%20PDF%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

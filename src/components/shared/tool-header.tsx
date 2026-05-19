@@ -17,9 +17,7 @@ export function ToolHeader({ title, badge, actions }: ToolHeaderProps) {
 					</span>
 				)}
 			</div>
-			{actions && (
-				<div className="flex items-center gap-1.5">{actions}</div>
-			)}
+			{actions && <div className="flex items-center gap-1.5">{actions}</div>}
 		</>
 	);
 }

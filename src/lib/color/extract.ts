@@ -117,11 +117,6 @@ export function pickPixelColor(
 ): ExtractedColor {
 	const ctx = canvas.getContext("2d");
 	if (!ctx) return toExtractedColor({ r: 0, g: 0, b: 0 });
-	const { data } = ctx.getImageData(
-		Math.max(0, x),
-		Math.max(0, y),
-		1,
-		1,
-	);
+	const { data } = ctx.getImageData(Math.max(0, x), Math.max(0, y), 1, 1);
 	return toExtractedColor({ r: data[0], g: data[1], b: data[2] });
 }

@@ -6,6 +6,15 @@ export const metadata: Metadata = {
 	title: "Gerador de Box Shadow CSS Online Grátis",
 	description:
 		"Crie sombras CSS personalizadas com preview em tempo real. Ajuste offset, blur, spread, opacidade e cor. Suporte a múltiplas camadas e presets prontos.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Gerador%20de%20Box%20Shadow%20CSS%20Online%20Gr%C3%A1tis`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"gerador de sombra css",
 		"box shadow generator",
@@ -15,6 +24,13 @@ export const metadata: Metadata = {
 		"gerador de box shadow",
 		"sombra css online",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Gerador%20de%20Box%20Shadow%20CSS%20Online%20Gr%C3%A1tis`,
+		],
+	},
 };
 
 const faq = [

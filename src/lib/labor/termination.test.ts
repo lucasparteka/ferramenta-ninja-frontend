@@ -182,7 +182,8 @@ describe("calculateTermination", () => {
 			thirteenthAlreadyPaid: true,
 		});
 		expect(r.thirteenthAdvanceDeduction).toBe(r.thirteenthProportional);
-		const effectiveThirteenth = r.thirteenthProportional - r.thirteenthAdvanceDeduction;
+		const effectiveThirteenth =
+			r.thirteenthProportional - r.thirteenthAdvanceDeduction;
 		expect(effectiveThirteenth).toBe(0);
 	});
 

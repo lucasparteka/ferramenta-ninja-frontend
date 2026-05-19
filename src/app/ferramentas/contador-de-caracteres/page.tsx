@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Contador de Caracteres Online Gratuito | Ferramenta Ninja",
 	description:
 		"Conte caracteres, palavras, linhas e parágrafos do seu texto em tempo real. Ferramenta gratuita, sem cadastro, funciona diretamente no navegador.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Contador%20de%20Caracteres%20Online%20Gratuito%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Contador%20de%20Caracteres%20Online%20Gratuito%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

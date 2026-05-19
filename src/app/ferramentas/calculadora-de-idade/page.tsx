@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Calculadora de Idade e Diferença entre Datas | Ferramenta Ninja",
 	description:
 		"Calcule sua idade exata em anos, meses e dias, ou descubra a diferença entre duas datas. Inclui total de dias, semanas e horas vividas.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Calculadora%20de%20Idade%20e%20Diferen%C3%A7a%20entre%20Datas%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"calculadora de idade",
 		"idade exata",
@@ -14,6 +23,13 @@ export const metadata: Metadata = {
 		"calcular idade",
 		"dias vividos",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Calculadora%20de%20Idade%20e%20Diferen%C3%A7a%20entre%20Datas%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

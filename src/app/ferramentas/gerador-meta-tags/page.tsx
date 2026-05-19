@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Gerador de Meta Tags Online Grátis | Ferramenta Ninja",
 	description:
 		"Gere meta tags HTML otimizadas para SEO e redes sociais. Título, descrição, Open Graph, Twitter Cards e mais. Ferramenta gratuita e sem cadastro.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Gerador%20de%20Meta%20Tags%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 };
 
 const faq = [

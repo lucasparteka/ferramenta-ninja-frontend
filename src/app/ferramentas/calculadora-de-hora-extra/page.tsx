@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Calculadora de Hora Extra Online | Ferramenta Ninja",
 	description:
 		"Calcule horas extras 50% e 100%, reflexo no DSR (Súmula 172 TST) e o valor da sua hora normal. Atualizado para 2026.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Calculadora%20de%20Hora%20Extra%20Online%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"calculadora hora extra",
 		"hora extra 50",
@@ -14,6 +23,13 @@ export const metadata: Metadata = {
 		"DSR sobre hora extra",
 		"adicional de hora extra",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Calculadora%20de%20Hora%20Extra%20Online%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

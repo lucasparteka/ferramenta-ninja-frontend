@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Converter Imagem em Texto (OCR) Online Grátis | Ferramenta Ninja",
 	description:
 		"Extraia texto de imagens, prints e documentos escaneados com OCR online e gratuito. Processamento local — suas imagens não são enviadas a nenhum servidor.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Converter%20Imagem%20em%20Texto%20(OCR)%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Converter%20Imagem%20em%20Texto%20(OCR)%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

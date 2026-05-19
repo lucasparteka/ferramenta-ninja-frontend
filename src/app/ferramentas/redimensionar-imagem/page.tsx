@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Redimensionar Imagem Online Grátis | Ferramenta Ninja",
 	description:
 		"Redimensione suas imagens para redes sociais, sites e documentos. Presets para Instagram, Facebook, YouTube e mais. Ferramenta gratuita, sem cadastro.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Redimensionar%20Imagem%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Redimensionar%20Imagem%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

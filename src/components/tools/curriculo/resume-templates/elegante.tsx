@@ -128,9 +128,7 @@ export function EleganteTemplate({
 			<div className="space-y-6">
 				{hasSummary && (
 					<Section title="Resumo">
-						<p className="text-sm leading-relaxed opacity-90">
-							{data.summary}
-						</p>
+						<p className="text-sm leading-relaxed opacity-90">{data.summary}</p>
 					</Section>
 				)}
 				{hasExperiences && (

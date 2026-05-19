@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Baixar Thumbnail do YouTube Online Grátis | Ferramenta Ninja",
 	description:
 		"Extraia e baixe thumbnails de qualquer vídeo do YouTube em até 4 resoluções. Cole o link, visualize e baixe a imagem. Grátis e sem cadastro.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Baixar%20Thumbnail%20do%20YouTube%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"baixar thumbnail youtube",
 		"download thumbnail youtube",
@@ -14,6 +23,13 @@ export const metadata: Metadata = {
 		"thumbnail youtube hd",
 		"capturar imagem youtube",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Baixar%20Thumbnail%20do%20YouTube%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {
@@ -22,25 +38,26 @@ function SeoContent() {
 			<div>
 				<h2>O que é a thumbnail do YouTube?</h2>
 				<p>
-					A thumbnail é a imagem de capa exibida antes do vídeo ser reproduzido. O YouTube
-					gera automaticamente até 4 versões em diferentes resoluções: HD (1280×720), SD
-					(640×480), HQ (480×360) e MQ (320×180).
+					A thumbnail é a imagem de capa exibida antes do vídeo ser reproduzido.
+					O YouTube gera automaticamente até 4 versões em diferentes resoluções:
+					HD (1280×720), SD (640×480), HQ (480×360) e MQ (320×180).
 				</p>
 			</div>
 			<div>
 				<h2>Como baixar a thumbnail de um vídeo do YouTube?</h2>
 				<p>
-					Cole o link do vídeo no campo acima e clique em "Buscar". A ferramenta extrai o ID
-					do vídeo e exibe as thumbnails disponíveis. Clique em "Baixar" na resolução
-					desejada para salvar a imagem no seu dispositivo.
+					Cole o link do vídeo no campo acima e clique em "Buscar". A ferramenta
+					extrai o ID do vídeo e exibe as thumbnails disponíveis. Clique em
+					"Baixar" na resolução desejada para salvar a imagem no seu
+					dispositivo.
 				</p>
 			</div>
 			<div>
 				<h2>Quais formatos de link são suportados?</h2>
 				<p>
-					São aceitos links no formato youtube.com/watch?v=, youtu.be/ (links curtos),
-					youtube.com/shorts/ e youtube.com/embed/. Basta colar qualquer link de vídeo do
-					YouTube.
+					São aceitos links no formato youtube.com/watch?v=, youtu.be/ (links
+					curtos), youtube.com/shorts/ e youtube.com/embed/. Basta colar
+					qualquer link de vídeo do YouTube.
 				</p>
 			</div>
 		</section>
@@ -77,7 +94,9 @@ export default function BaixarThumbnailYoutubePage() {
 			toolHref="/ferramentas/baixar-thumbnail-youtube"
 			title="Baixar Thumbnail do YouTube"
 			description="Extraia e baixe thumbnails de qualquer vídeo do YouTube em alta resolução."
-			relatedTools={<RelatedTools currentHref="/ferramentas/baixar-thumbnail-youtube" />}
+			relatedTools={
+				<RelatedTools currentHref="/ferramentas/baixar-thumbnail-youtube" />
+			}
 			extraContent={<SeoContent />}
 			faq={faq}
 		>

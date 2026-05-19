@@ -26,6 +26,17 @@ export function toolMetadata({
 			description,
 			url: tool.href,
 			type: "website",
+			images: [
+				{
+					url: `/api/og?title=${encodeURIComponent(title)}`,
+					width: 1200,
+					height: 630,
+				},
+			],
+		},
+		twitter: {
+			card: "summary_large_image",
+			images: [`/api/og?title=${encodeURIComponent(title)}`],
 		},
 	};
 }

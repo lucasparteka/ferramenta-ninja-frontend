@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Gerador de Gradiente CSS Online Grátis | Ferramenta Ninja",
 	description:
 		"Crie gradientes CSS personalizados com múltiplas cores e ângulos. Gere o código pronto para copiar. Ferramenta gratuita para desenvolvedores e designers.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Gerador%20de%20Gradiente%20CSS%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Gerador%20de%20Gradiente%20CSS%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 const faq = [

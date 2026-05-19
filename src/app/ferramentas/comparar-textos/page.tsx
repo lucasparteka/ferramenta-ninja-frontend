@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Comparador de Textos Online Grátis | Ferramenta Ninja",
 	description:
 		"Compare dois textos e visualize as diferenças com destaque por cores. Encontre adições, remoções e trechos iguais de forma rápida e gratuita, sem cadastro.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Comparador%20de%20Textos%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"comparar textos",
 		"diff de texto",
@@ -16,6 +25,13 @@ export const metadata: Metadata = {
 		"text diff",
 		"text compare",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Comparador%20de%20Textos%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

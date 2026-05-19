@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Validador de Boleto Online | Ferramenta Ninja",
 	description:
 		"Valide a linha digitável do boleto bancário ou de arrecadação. Confira valor, vencimento, banco emissor e dígitos verificadores (módulo 10 e 11).",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Validador%20de%20Boleto%20Online%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"validador boleto",
 		"linha digitavel",
@@ -14,6 +23,13 @@ export const metadata: Metadata = {
 		"codigo de barras boleto",
 		"boleto vencimento",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Validador%20de%20Boleto%20Online%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

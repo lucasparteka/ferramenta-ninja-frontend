@@ -8,6 +8,22 @@ export const metadata: Metadata = {
 	title: "Símbolos para Copiar e Colar | Ferramenta Ninja",
 	description:
 		"Copie símbolos especiais com um clique. Matemática, setas, moedas, formas, tipografia e muito mais. Ferramenta gratuita, sem cadastro.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=S%C3%ADmbolos%20para%20Copiar%20e%20Colar%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=S%C3%ADmbolos%20para%20Copiar%20e%20Colar%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 export default function SimbolosPage() {

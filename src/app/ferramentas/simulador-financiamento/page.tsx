@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Simulador de Financiamento SAC e Price | Ferramenta Ninja",
 	description:
 		"Compare SAC e Tabela Price no mesmo simulador. Veja parcela inicial e final, total pago, juros e tabela completa de amortização.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Simulador%20de%20Financiamento%20SAC%20e%20Price%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"simulador financiamento",
 		"sac",
@@ -14,6 +23,13 @@ export const metadata: Metadata = {
 		"amortizacao",
 		"financiamento imobiliario",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Simulador%20de%20Financiamento%20SAC%20e%20Price%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

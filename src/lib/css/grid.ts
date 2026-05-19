@@ -90,7 +90,10 @@ export function buildContainerCSS(config: GridConfig): string {
 	return lines.join("\n");
 }
 
-export function buildFullCSS(config: GridConfig, selector = ".container"): string {
+export function buildFullCSS(
+	config: GridConfig,
+	selector = ".container",
+): string {
 	const css = buildContainerCSS(config);
 	return `${selector} {\n  ${css.replace(/\n/g, "\n  ")}\n}`;
 }

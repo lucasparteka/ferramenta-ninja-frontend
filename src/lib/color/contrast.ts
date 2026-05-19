@@ -24,9 +24,7 @@ function linearize(c: number): number {
 }
 
 function relativeLuminance({ r, g, b }: RGB): number {
-	return (
-		0.2126 * linearize(r) + 0.7152 * linearize(g) + 0.0722 * linearize(b)
-	);
+	return 0.2126 * linearize(r) + 0.7152 * linearize(g) + 0.0722 * linearize(b);
 }
 
 function contrastRatio(l1: number, l2: number): number {
@@ -86,13 +84,22 @@ export function simulateColorBlindness(
 
 	const m = BLINDNESS_MATRICES[type];
 	const r = Math.round(
-		Math.min(255, Math.max(0, m[0][0] * rgb.r + m[0][1] * rgb.g + m[0][2] * rgb.b)),
+		Math.min(
+			255,
+			Math.max(0, m[0][0] * rgb.r + m[0][1] * rgb.g + m[0][2] * rgb.b),
+		),
 	);
 	const g = Math.round(
-		Math.min(255, Math.max(0, m[1][0] * rgb.r + m[1][1] * rgb.g + m[1][2] * rgb.b)),
+		Math.min(
+			255,
+			Math.max(0, m[1][0] * rgb.r + m[1][1] * rgb.g + m[1][2] * rgb.b),
+		),
 	);
 	const b = Math.round(
-		Math.min(255, Math.max(0, m[2][0] * rgb.r + m[2][1] * rgb.g + m[2][2] * rgb.b)),
+		Math.min(
+			255,
+			Math.max(0, m[2][0] * rgb.r + m[2][1] * rgb.g + m[2][2] * rgb.b),
+		),
 	);
 	return rgbToHex({ r, g, b });
 }
@@ -114,7 +121,11 @@ export function suggestPassingColor(
 		const start = direction === -1 ? fgHsl.l - 1 : fgHsl.l + 1;
 		const end = direction === -1 ? 0 : 100;
 
-		for (let l = start; direction === -1 ? l >= end : l <= end; l += direction) {
+		for (
+			let l = start;
+			direction === -1 ? l >= end : l <= end;
+			l += direction
+		) {
 			const candidate = hslToHex({ ...fgHsl, l });
 			const candidateRgb = hexToRgb(candidate);
 			if (!candidateRgb) continue;

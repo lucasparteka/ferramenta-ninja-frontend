@@ -8,6 +8,15 @@ export const metadata: Metadata = {
 	title: "Calculadora de Adicional Noturno | Ferramenta Ninja",
 	description:
 		"Calcule o valor do adicional noturno de forma simples e rápida. Veja quanto você deve receber a mais pelo trabalho realizado à noite, conforme a legislação trabalhista.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Calculadora%20de%20Adicional%20Noturno%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"adicional noturno",
 		"calculadora adicional noturno",
@@ -17,6 +26,13 @@ export const metadata: Metadata = {
 		"CLT",
 		"direitos trabalhistas",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Calculadora%20de%20Adicional%20Noturno%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

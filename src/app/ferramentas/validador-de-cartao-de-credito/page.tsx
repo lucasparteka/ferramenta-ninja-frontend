@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Validador de Cartão de Crédito Online Grátis | Ferramenta Ninja",
 	description:
 		"Valide números de cartão de crédito pelo algoritmo de Luhn e identifique automaticamente a bandeira: Visa, Mastercard, American Express, Elo e Hipercard. Ferramenta gratuita, sem cadastro.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Validador%20de%20Cart%C3%A3o%20de%20Cr%C3%A9dito%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"validador de cartão de crédito",
 		"validar número de cartão",
@@ -14,6 +23,13 @@ export const metadata: Metadata = {
 		"verificar cartão",
 		"identificar bandeira",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Validador%20de%20Cart%C3%A3o%20de%20Cr%C3%A9dito%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

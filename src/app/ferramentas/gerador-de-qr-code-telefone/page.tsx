@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Gerador de QR Code para Telefone | Ferramenta Ninja",
 	description:
 		"Crie QR codes que iniciam uma ligação para qualquer número de telefone. Ideal para cartões de visita e divulgação. Exporte em PNG, JPG ou SVG.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Gerador%20de%20QR%20Code%20para%20Telefone%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"qr code telefone",
 		"qr code celular",
@@ -15,6 +24,13 @@ export const metadata: Metadata = {
 		"qr code número de telefone",
 		"qr code discagem",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Gerador%20de%20QR%20Code%20para%20Telefone%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 const faq = [

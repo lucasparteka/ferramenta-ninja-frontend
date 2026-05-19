@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Validador de CNPJ Online Grátis | Ferramenta Ninja",
 	description:
 		"Valide qualquer CNPJ online de forma instantânea. Aceita CNPJ com ou sem formatação. Validação feita no navegador, sem enviar dados a servidores.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Validador%20de%20CNPJ%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Validador%20de%20CNPJ%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

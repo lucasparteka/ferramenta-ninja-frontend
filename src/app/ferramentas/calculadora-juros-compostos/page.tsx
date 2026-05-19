@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Calculadora de Juros Compostos | Ferramenta Ninja",
 	description:
 		"Simule juros compostos com aportes mensais e veja a evolução do patrimônio mês a mês. Inclui taxa anual, prazo e timing dos aportes.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Calculadora%20de%20Juros%20Compostos%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"juros compostos",
 		"calculadora juros compostos",
@@ -14,6 +23,13 @@ export const metadata: Metadata = {
 		"simulador investimento",
 		"juros sobre juros",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Calculadora%20de%20Juros%20Compostos%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

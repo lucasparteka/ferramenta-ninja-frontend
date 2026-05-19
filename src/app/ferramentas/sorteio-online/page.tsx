@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Sorteio Online Grátis: Sortear Nomes e Números | Ferramenta Ninja",
 	description:
 		"Faça sorteios online de nomes, números ou qualquer lista de forma justa e aleatória. Ferramenta gratuita, sem cadastro, resultado instantâneo.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Sorteio%20Online%20Gr%C3%A1tis%3A%20Sortear%20Nomes%20e%20N%C3%BAmeros%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Sorteio%20Online%20Gr%C3%A1tis%3A%20Sortear%20Nomes%20e%20N%C3%BAmeros%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Limpador de Texto Online (Remover Espaços, Invisíveis e Encoding)",
 	description:
 		"Limpe e normalize textos online gratuitamente. Remova espaços extras, caracteres invisíveis, quebras de linha e problemas de encoding. Funciona direto no navegador.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Limpador%20de%20Texto%20Online%20(Remover%20Espa%C3%A7os%2C%20Invis%C3%ADveis%20e%20Encoding)`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"limpar texto",
 		"limpador de texto online",
@@ -16,6 +25,13 @@ export const metadata: Metadata = {
 		"corrigir encoding texto",
 		"remove hidden characters",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Limpador%20de%20Texto%20Online%20(Remover%20Espa%C3%A7os%2C%20Invis%C3%ADveis%20e%20Encoding)`,
+		],
+	},
 };
 
 function SeoContent() {

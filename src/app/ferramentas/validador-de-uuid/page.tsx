@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Validador de UUID Online Grátis | Ferramenta Ninja",
 	description:
 		"Valide qualquer UUID online de forma instantânea. Detecta a versão (v1 a v7) e confirma se o formato segue o padrão RFC 4122. Funciona no navegador, sem enviar dados.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Validador%20de%20UUID%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"validar uuid",
 		"validador de uuid",
@@ -17,6 +26,13 @@ export const metadata: Metadata = {
 		"uuid inválido",
 		"checar uuid",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Validador%20de%20UUID%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {
@@ -76,9 +92,9 @@ function SeoContent() {
 						</h3>
 						<p>
 							Sim. Ao validar um UUID, o resultado indica a versão detectada (v1
-							a v7) com base nos bits reservados do padrão RFC 4122. Isso permite
-							confirmar não apenas se o UUID é válido, mas também se é da versão
-							esperada pela sua aplicação.
+							a v7) com base nos bits reservados do padrão RFC 4122. Isso
+							permite confirmar não apenas se o UUID é válido, mas também se é
+							da versão esperada pela sua aplicação.
 						</p>
 					</div>
 					<div>
@@ -86,12 +102,12 @@ function SeoContent() {
 							UUID nil (todos zeros) é considerado válido?
 						</h3>
 						<p>
-							O UUID nil (
-							<code>00000000-0000-0000-0000-000000000000</code>) segue o formato
-							correto, mas não possui uma versão definida segundo o RFC 4122. O
-							comportamento de validação depende da biblioteca usada — algumas
-							aceitam, outras rejeitam. Este validador usa a biblioteca{" "}
-							<code>uuid</code> do npm como referência.
+							O UUID nil (<code>00000000-0000-0000-0000-000000000000</code>)
+							segue o formato correto, mas não possui uma versão definida
+							segundo o RFC 4122. O comportamento de validação depende da
+							biblioteca usada — algumas aceitam, outras rejeitam. Este
+							validador usa a biblioteca <code>uuid</code> do npm como
+							referência.
 						</p>
 					</div>
 					<div>

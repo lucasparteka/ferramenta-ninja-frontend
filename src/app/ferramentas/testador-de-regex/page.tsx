@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Testador de Regex Online Grátis | Ferramenta Ninja",
 	description:
 		"Teste expressões regulares em tempo real com highlighting de matches, grupos capturantes e flags. Sem cadastro, sem backend — tudo no navegador.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Testador%20de%20Regex%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"regex tester",
 		"testador regex",
@@ -16,6 +25,13 @@ export const metadata: Metadata = {
 		"testar regex",
 		"regex online grátis",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Testador%20de%20Regex%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {
@@ -26,15 +42,19 @@ function SeoContent() {
 					O que é uma expressão regular?
 				</h2>
 				<p>
-					Uma expressão regular (regex ou regexp) é um padrão de busca que permite
-					encontrar, validar e manipular textos. É amplamente usada em
+					Uma expressão regular (regex ou regexp) é um padrão de busca que
+					permite encontrar, validar e manipular textos. É amplamente usada em
 					programação para validar e-mails, CPFs, extrair dados de strings,
 					substituir texto e muito mais.
 				</p>
 				<p className="mt-3">
-					Por exemplo, o padrão <code className="font-mono text-sm">\d{"{3}"}-\d{"{4}"}</code> encontra
-					sequências como &ldquo;123-4567&rdquo;. O testador mostra exatamente quais partes
-					do texto são encontradas pelo padrão, em tempo real.
+					Por exemplo, o padrão{" "}
+					<code className="font-mono text-sm">
+						\d{"{3}"}-\d{"{4}"}
+					</code>{" "}
+					encontra sequências como &ldquo;123-4567&rdquo;. O testador mostra
+					exatamente quais partes do texto são encontradas pelo padrão, em tempo
+					real.
 				</p>
 			</section>
 
@@ -121,8 +141,8 @@ function SeoContent() {
 						</h3>
 						<p>
 							Use a sintaxe{" "}
-							<code className="font-mono text-sm">{"(?<nome>padrão)"}</code>. Por
-							exemplo,{" "}
+							<code className="font-mono text-sm">{"(?<nome>padrão)"}</code>.
+							Por exemplo,{" "}
 							<code className="font-mono text-sm">
 								{"(?<ano>\\d{4})-(?<mes>\\d{2})"}
 							</code>{" "}
@@ -136,8 +156,9 @@ function SeoContent() {
 						</h3>
 						<p>
 							O testador exibe a mensagem de erro do JavaScript abaixo do campo
-							de padrão, em vermelho. Erros comuns incluem parênteses não fechados,
-							quantificadores inválidos e caracteres de escape incorretos.
+							de padrão, em vermelho. Erros comuns incluem parênteses não
+							fechados, quantificadores inválidos e caracteres de escape
+							incorretos.
 						</p>
 					</div>
 					<div>

@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Converter Imagem para Base64 Online Grátis | Ferramenta Ninja",
 	description:
 		"Converta imagens para Base64 online de forma gratuita. Suporte a PNG, JPG, GIF, SVG e WebP. Gere data URI e copie com um clique.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Converter%20Imagem%20para%20Base64%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Converter%20Imagem%20para%20Base64%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

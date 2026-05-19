@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Codificador de URL Online Grátis | Ferramenta Ninja",
 	description:
 		"Codifique e decodifique URLs online. Suporte a parâmetros, caracteres especiais, emojis e acentos. Ferramenta 100% gratuita.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Codificador%20de%20URL%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Codificador%20de%20URL%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 const faq = [

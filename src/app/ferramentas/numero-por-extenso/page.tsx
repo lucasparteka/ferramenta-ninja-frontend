@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Número por Extenso em Reais | Ferramenta Ninja",
 	description:
 		"Converta qualquer valor em reais para extenso com as regras de plural e concordância do português. Ideal para cheques, recibos e contratos.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=N%C3%BAmero%20por%20Extenso%20em%20Reais%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"número por extenso",
 		"valor por extenso",
@@ -14,6 +23,13 @@ export const metadata: Metadata = {
 		"cheque por extenso",
 		"conversor de número",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=N%C3%BAmero%20por%20Extenso%20em%20Reais%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

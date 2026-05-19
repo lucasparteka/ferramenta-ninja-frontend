@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Gerador de Imagem Placeholder Online Grátis | Ferramenta Ninja",
 	description:
 		"Crie imagens de placeholder com tamanho, cor e texto personalizados. Ideal para desenvolvimento de layouts e protótipos. Processamento 100% no navegador.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Gerador%20de%20Imagem%20Placeholder%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"gerador de imagem placeholder",
 		"imagem de placeholder",
@@ -15,6 +24,13 @@ export const metadata: Metadata = {
 		"mock image",
 		"placeholder png",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Gerador%20de%20Imagem%20Placeholder%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 const faq = [
@@ -54,12 +70,11 @@ function SeoContent() {
 				</h2>
 				<div className="space-y-3">
 					<p>
-						Durante o desenvolvimento de sites, aplicações e protótipos, é
-						comum precisar de imagens nos layouts antes que o conteúdo real
-						esteja disponível. As imagens placeholder resolvem esse problema:
-						são retângulos coloridos com as dimensões exatas que o layout
-						precisa, frequentemente com o tamanho impresso no centro
-						(ex: "1200 × 630").
+						Durante o desenvolvimento de sites, aplicações e protótipos, é comum
+						precisar de imagens nos layouts antes que o conteúdo real esteja
+						disponível. As imagens placeholder resolvem esse problema: são
+						retângulos coloridos com as dimensões exatas que o layout precisa,
+						frequentemente com o tamanho impresso no centro (ex: "1200 × 630").
 					</p>
 					<p>
 						Com o Gerador de Imagem Placeholder da Ferramenta Ninja você cria
@@ -76,16 +91,22 @@ function SeoContent() {
 				<div className="space-y-3">
 					<ul className="list-disc space-y-2 pl-6">
 						<li>
-							<strong className="text-foreground">Protótipos e wireframes:</strong>{" "}
+							<strong className="text-foreground">
+								Protótipos e wireframes:
+							</strong>{" "}
 							preencha áreas de imagem durante a fase de design sem precisar de
 							fotos reais.
 						</li>
 						<li>
-							<strong className="text-foreground">Desenvolvimento de layouts:</strong>{" "}
+							<strong className="text-foreground">
+								Desenvolvimento de layouts:
+							</strong>{" "}
 							teste responsividade e proporções com imagens do tamanho certo.
 						</li>
 						<li>
-							<strong className="text-foreground">Apresentações para clientes:</strong>{" "}
+							<strong className="text-foreground">
+								Apresentações para clientes:
+							</strong>{" "}
 							monte apresentações de layout antes das fotos aprovadas chegarem.
 						</li>
 						<li>
@@ -108,16 +129,23 @@ function SeoContent() {
 						insira largura e altura manualmente.
 					</p>
 					<p>
-						<strong className="text-foreground">2. Personalize as cores:</strong>{" "}
+						<strong className="text-foreground">
+							2. Personalize as cores:
+						</strong>{" "}
 						use os color pickers para definir a cor de fundo e a cor do texto.
 					</p>
 					<p>
-						<strong className="text-foreground">3. Adicione texto (opcional):</strong>{" "}
-						por padrão, as dimensões são exibidas no centro. Você pode substituir
-						por qualquer texto, como o nome da seção ou um label descritivo.
+						<strong className="text-foreground">
+							3. Adicione texto (opcional):
+						</strong>{" "}
+						por padrão, as dimensões são exibidas no centro. Você pode
+						substituir por qualquer texto, como o nome da seção ou um label
+						descritivo.
 					</p>
 					<p>
-						<strong className="text-foreground">4. Escolha o padrão de fundo:</strong>{" "}
+						<strong className="text-foreground">
+							4. Escolha o padrão de fundo:
+						</strong>{" "}
 						além da cor sólida, você pode adicionar grade, pontos ou listras ao
 						fundo para dar mais textura visual ao placeholder.
 					</p>

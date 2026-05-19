@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Comprimir Imagem Online Grátis | Ferramenta Ninja",
 	description:
 		"Reduza o tamanho de imagens JPG, PNG e WebP sem perder qualidade. Comprima suas fotos direto no navegador, sem upload. Ferramenta gratuita, sem cadastro.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Comprimir%20Imagem%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Comprimir%20Imagem%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

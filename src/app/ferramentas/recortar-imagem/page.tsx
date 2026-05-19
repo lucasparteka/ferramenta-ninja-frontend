@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Recortar Imagem Online Grátis | Ferramenta Ninja",
 	description:
 		"Recorte imagens online com precisão. Selecione a área com drag, escolha a proporção e baixe o resultado. Ferramenta gratuita, sem upload para servidor.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Recortar%20Imagem%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Recortar%20Imagem%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 const faq = [

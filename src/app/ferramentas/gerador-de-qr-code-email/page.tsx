@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Gerador de QR Code para E-mail | Ferramenta Ninja",
 	description:
 		"Crie QR codes que abrem o app de e-mail com destinatário, assunto e corpo pré-preenchidos. Ideal para contato e suporte. Exporte em PNG, JPG ou SVG.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Gerador%20de%20QR%20Code%20para%20E-mail%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"qr code email",
 		"qr code e-mail",
@@ -15,6 +24,13 @@ export const metadata: Metadata = {
 		"qr code mailto",
 		"qr code endereço de email",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Gerador%20de%20QR%20Code%20para%20E-mail%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 const faq = [

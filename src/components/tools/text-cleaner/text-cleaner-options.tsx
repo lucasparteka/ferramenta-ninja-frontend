@@ -16,10 +16,26 @@ type Props = {
 };
 
 const items: OptionDef[] = [
-	{ key: "removeExtraSpaces", label: "Espaços extras", hint: "Reduz múltiplos espaços para um" },
-	{ key: "removeLineBreaks", label: "Quebras de linha duplicadas", hint: "Reduz múltiplas quebras para uma" },
-	{ key: "removeInvisible", label: "Caracteres invisíveis", hint: "Remove zero-width, BOM, etc." },
-	{ key: "trimLines", label: "Trim por linha", hint: "Espaços no início/fim de cada linha" },
+	{
+		key: "removeExtraSpaces",
+		label: "Espaços extras",
+		hint: "Reduz múltiplos espaços para um",
+	},
+	{
+		key: "removeLineBreaks",
+		label: "Quebras de linha duplicadas",
+		hint: "Reduz múltiplas quebras para uma",
+	},
+	{
+		key: "removeInvisible",
+		label: "Caracteres invisíveis",
+		hint: "Remove zero-width, BOM, etc.",
+	},
+	{
+		key: "trimLines",
+		label: "Trim por linha",
+		hint: "Espaços no início/fim de cada linha",
+	},
 ];
 
 export function TextCleanerOptions({ options, onChange, counts }: Props) {
@@ -31,7 +47,10 @@ export function TextCleanerOptions({ options, onChange, counts }: Props) {
 		<div className="space-y-2">
 			{items.map(({ key, label, hint }) => {
 				const count = counts?.[key];
-				const feedback = count !== undefined && count > 0 ? `−${count} ocorrências` : undefined;
+				const feedback =
+					count !== undefined && count > 0
+						? `−${count} ocorrências`
+						: undefined;
 				return (
 					<SwitchRow
 						key={key}

@@ -230,10 +230,7 @@ export function generateEdgeCases() {
 	};
 }
 
-function flattenKeys(
-	obj: unknown,
-	prefix = "",
-): Record<string, unknown> {
+function flattenKeys(obj: unknown, prefix = ""): Record<string, unknown> {
 	const result: Record<string, unknown> = {};
 
 	if (obj === null || obj === undefined) {
@@ -272,11 +269,7 @@ export function convertToCSV(data: Record<string, unknown>[]): string {
 					const value = row[header];
 					if (value === null || value === undefined) return "";
 					const str = String(value);
-					if (
-						str.includes(",") ||
-						str.includes('"') ||
-						str.includes("\n")
-					) {
+					if (str.includes(",") || str.includes('"') || str.includes("\n")) {
 						return `"${str.replace(/"/g, '""')}"`;
 					}
 					return str;

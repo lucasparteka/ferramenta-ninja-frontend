@@ -22,6 +22,21 @@ export const metadata: Metadata = {
 		title: "Criador de Cardápio Online Grátis para Imprimir | Ferramenta Ninja",
 		description:
 			"Crie cardápios personalizados com templates prontos. Exporte em PDF ou PNG, pronto para imprimir. Sem cadastro, sem instalação.",
+
+		images: [
+			{
+				url: `/api/og?title=Criador%20de%20Card%C3%A1pio%20Online%20Gr%C3%A1tis%20para%20Imprimir%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Criador%20de%20Card%C3%A1pio%20Online%20Gr%C3%A1tis%20para%20Imprimir%20%7C%20Ferramenta%20Ninja`,
+		],
 	},
 };
 

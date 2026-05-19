@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Remover Linhas Duplicadas Online Grátis | Ferramenta Ninja",
 	description:
 		"Remova linhas duplicadas de qualquer texto ou lista com um clique. Mantenha a ordem, ignore maiúsculas e limpe linhas vazias. Ferramenta gratuita, sem cadastro.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Remover%20Linhas%20Duplicadas%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Remover%20Linhas%20Duplicadas%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

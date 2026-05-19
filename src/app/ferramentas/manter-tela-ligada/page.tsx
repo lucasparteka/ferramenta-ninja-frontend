@@ -19,6 +19,21 @@ export const metadata: Metadata = {
 		title: "Manter Tela Ligada Online Grátis | Ferramenta Ninja",
 		description:
 			"Impeça a tela do seu dispositivo de desligar com timer programado. Funciona no navegador, sem instalar nada.",
+
+		images: [
+			{
+				url: `/api/og?title=Manter%20Tela%20Ligada%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Manter%20Tela%20Ligada%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
 	},
 };
 
@@ -65,16 +80,15 @@ function SeoContent() {
 					<ul className="list-disc space-y-2 pl-6">
 						<li>
 							<strong className="text-foreground">Apresentações:</strong>{" "}
-							mantenha a tela ligada durante slides e reuniões sem
-							interrupção.
+							mantenha a tela ligada durante slides e reuniões sem interrupção.
 						</li>
 						<li>
-							<strong className="text-foreground">Leitura longa:</strong>{" "}
-							leia documentos, artigos e e-books sem que a tela apague.
+							<strong className="text-foreground">Leitura longa:</strong> leia
+							documentos, artigos e e-books sem que a tela apague.
 						</li>
 						<li>
-							<strong className="text-foreground">PC corporativo:</strong>{" "}
-							evite bloqueios de tela em estações de trabalho com políticas
+							<strong className="text-foreground">PC corporativo:</strong> evite
+							bloqueios de tela em estações de trabalho com políticas
 							restritivas de segurança.
 						</li>
 						<li>
@@ -110,8 +124,8 @@ function SeoContent() {
 					<p>
 						Basta clicar em "Ativar" e a ferramenta começa a funcionar
 						imediatamente. O timer mostra o tempo decorrido e, no modo
-						programado, quanto tempo ainda falta. Quando terminar, a tela
-						volta a desligar normalmente.
+						programado, quanto tempo ainda falta. Quando terminar, a tela volta
+						a desligar normalmente.
 					</p>
 				</div>
 			</section>

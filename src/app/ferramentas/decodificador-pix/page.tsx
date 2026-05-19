@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Decodificador PIX Copia e Cola Online | Ferramenta Ninja",
 	description:
 		"Veja o destinatário, valor e chave PIX antes de pagar. Cole o código PIX Copia e Cola e descubra os dados do recebedor em segundos, direto no navegador.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Decodificador%20PIX%20Copia%20e%20Cola%20Online%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"decodificador pix",
 		"pix copia e cola",
@@ -14,6 +23,13 @@ export const metadata: Metadata = {
 		"verificar pix",
 		"validar pix",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Decodificador%20PIX%20Copia%20e%20Cola%20Online%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

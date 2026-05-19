@@ -7,11 +7,27 @@ export const metadata: Metadata = {
 	title: "Remover Quebras de Linha do Texto Online | Ferramenta Ninja",
 	description:
 		"Remova quebras de linha e normalize parágrafos automaticamente. Ideal para textos copiados de PDFs e emails.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Remover%20Quebras%20de%20Linha%20do%20Texto%20Online%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"remover quebra de linha",
 		"tirar quebra de linha texto",
 		"unir linhas texto",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Remover%20Quebras%20de%20Linha%20do%20Texto%20Online%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

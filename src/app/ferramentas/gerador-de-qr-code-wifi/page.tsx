@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Gerador de QR Code Wi-Fi | Ferramenta Ninja",
 	description:
 		"Crie QR codes para compartilhar sua rede Wi-Fi sem revelar a senha. Suporte a WPA, WEP e redes abertas. Exporte em PNG, JPG ou SVG.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Gerador%20de%20QR%20Code%20Wi-Fi%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"qr code wifi",
 		"qr code wi-fi",
@@ -15,6 +24,13 @@ export const metadata: Metadata = {
 		"gerador qr wifi grátis",
 		"qr code senha wifi",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Gerador%20de%20QR%20Code%20Wi-Fi%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 const faq = [

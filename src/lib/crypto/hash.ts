@@ -4,14 +4,21 @@ export type HashAlgorithm = "md5" | "sha1" | "sha256" | "sha512";
 
 function webCryptoName(algo: HashAlgorithm): string {
 	switch (algo) {
-		case "sha1": return "SHA-1";
-		case "sha256": return "SHA-256";
-		case "sha512": return "SHA-512";
-		default: throw new Error(`Not a Web Crypto algorithm: ${algo}`);
+		case "sha1":
+			return "SHA-1";
+		case "sha256":
+			return "SHA-256";
+		case "sha512":
+			return "SHA-512";
+		default:
+			throw new Error(`Not a Web Crypto algorithm: ${algo}`);
 	}
 }
 
-export async function hashText(text: string, algo: HashAlgorithm): Promise<string> {
+export async function hashText(
+	text: string,
+	algo: HashAlgorithm,
+): Promise<string> {
 	if (algo === "md5") {
 		return md5(text);
 	}
@@ -22,7 +29,10 @@ export async function hashText(text: string, algo: HashAlgorithm): Promise<strin
 	return bufferToHex(hashBuffer);
 }
 
-export async function hashFile(file: File, algo: HashAlgorithm): Promise<string> {
+export async function hashFile(
+	file: File,
+	algo: HashAlgorithm,
+): Promise<string> {
 	const buffer = await file.arrayBuffer();
 
 	if (algo === "md5") {
@@ -34,7 +44,11 @@ export async function hashFile(file: File, algo: HashAlgorithm): Promise<string>
 	return bufferToHex(hashBuffer);
 }
 
-export async function hmacText(text: string, algo: HashAlgorithm, key: string): Promise<string> {
+export async function hmacText(
+	text: string,
+	algo: HashAlgorithm,
+	key: string,
+): Promise<string> {
 	const encoder = new TextEncoder();
 	const cryptoKey = await crypto.subtle.importKey(
 		"raw",
@@ -43,11 +57,19 @@ export async function hmacText(text: string, algo: HashAlgorithm, key: string): 
 		false,
 		["sign"],
 	);
-	const signature = await crypto.subtle.sign("HMAC", cryptoKey, encoder.encode(text));
+	const signature = await crypto.subtle.sign(
+		"HMAC",
+		cryptoKey,
+		encoder.encode(text),
+	);
 	return bufferToHex(signature);
 }
 
-export async function hmacFile(file: File, algo: HashAlgorithm, key: string): Promise<string> {
+export async function hmacFile(
+	file: File,
+	algo: HashAlgorithm,
+	key: string,
+): Promise<string> {
 	const buffer = await file.arrayBuffer();
 	const encoder = new TextEncoder();
 	const cryptoKey = await crypto.subtle.importKey(
@@ -63,7 +85,9 @@ export async function hmacFile(file: File, algo: HashAlgorithm, key: string): Pr
 
 function bufferToHex(buf: ArrayBuffer): string {
 	const bytes = new Uint8Array(buf);
-	return Array.from(bytes).map((b) => b.toString(16).padStart(2, "0")).join("");
+	return Array.from(bytes)
+		.map((b) => b.toString(16).padStart(2, "0"))
+		.join("");
 }
 
 export const ALGORITHM_LABELS: Record<HashAlgorithm, string> = {

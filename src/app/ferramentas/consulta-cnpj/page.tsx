@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Consulta de CNPJ Online Grátis | Ferramenta Ninja",
 	description:
 		"Consulte CNPJ na Receita Federal: razão social, nome fantasia, endereço, situação cadastral, atividade principal, sócios e Simples/MEI.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Consulta%20de%20CNPJ%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"consulta cnpj",
 		"buscar cnpj",
@@ -14,6 +23,13 @@ export const metadata: Metadata = {
 		"situacao cadastral cnpj",
 		"socios cnpj",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Consulta%20de%20CNPJ%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

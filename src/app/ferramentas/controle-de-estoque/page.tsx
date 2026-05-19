@@ -27,6 +27,21 @@ export const metadata: Metadata = {
 			"Planilha de Controle de Estoque para Imprimir Grátis | Ferramenta Ninja",
 		description:
 			"Crie sua planilha de controle de estoque personalizada online, grátis e pronta para imprimir em PDF. Sem cadastro, sem instalação.",
+
+		images: [
+			{
+				url: `/api/og?title=Planilha%20de%20Controle%20de%20Estoque%20para%20Imprimir%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Planilha%20de%20Controle%20de%20Estoque%20para%20Imprimir%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
 	},
 };
 

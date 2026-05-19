@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Gerador de UUID Online Grátis | Ferramenta Ninja",
 	description:
 		"Gere UUIDs únicos nas versões v1, v3, v4 e v5. Ferramenta gratuita, sem cadastro, funciona diretamente no navegador.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Gerador%20de%20UUID%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"gerador de uuid",
 		"uuid online",
@@ -18,6 +27,13 @@ export const metadata: Metadata = {
 		"unique identifier",
 		"guid generator",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Gerador%20de%20UUID%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

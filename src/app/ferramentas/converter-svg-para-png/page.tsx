@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Converter SVG para PNG Online Grátis | Ferramenta Ninja",
 	description:
 		"Converta arquivos SVG em PNG online e gratuito. Escolha o tamanho, cor de fundo e baixe o resultado. Processamento local — seus arquivos não são enviados a servidores.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Converter%20SVG%20para%20PNG%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Converter%20SVG%20para%20PNG%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 const faq = [

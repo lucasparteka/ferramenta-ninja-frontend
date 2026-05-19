@@ -23,15 +23,8 @@ export function NumberStepper({
 	className,
 }: NumberStepperProps) {
 	return (
-		<div
-			className={cn(
-				"flex items-center justify-between gap-3",
-				className,
-			)}
-		>
-			{label && (
-				<span className="text-xs text-muted-foreground">{label}</span>
-			)}
+		<div className={cn("flex items-center justify-between gap-3", className)}>
+			{label && <span className="text-xs text-muted-foreground">{label}</span>}
 			<div className="inline-flex items-stretch h-7 border border-border rounded-md overflow-hidden bg-card">
 				<button
 					type="button"

@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Gerador de Dados Mock Online Grátis | Ferramenta Ninja",
 	description:
 		"Gere dados mock realistas em JSON e CSV. Usuários, produtos, API responses e edge cases para testes e desenvolvimento.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Gerador%20de%20Dados%20Mock%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"dados mock",
 		"json exemplo",
@@ -15,6 +24,13 @@ export const metadata: Metadata = {
 		"csv mock",
 		"gerador de dados",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Gerador%20de%20Dados%20Mock%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

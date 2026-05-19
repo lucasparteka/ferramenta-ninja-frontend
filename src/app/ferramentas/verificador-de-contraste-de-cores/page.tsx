@@ -4,9 +4,19 @@ import { RelatedTools } from "@/components/shared/related-tools";
 import { ColorContrastChecker } from "@/components/tools/color-contrast/color-contrast-checker";
 
 export const metadata: Metadata = {
-	title: "Verificador de Contraste de Cores WCAG Online Grátis | Ferramenta Ninja",
+	title:
+		"Verificador de Contraste de Cores WCAG Online Grátis | Ferramenta Ninja",
 	description:
 		"Verifique a taxa de contraste entre cor de texto e fundo conforme WCAG 2.1. Classifica AA e AAA para texto normal, texto grande e componentes. Inclui simulador de daltonismo.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Verificador%20de%20Contraste%20de%20Cores%20WCAG%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"verificar contraste cores",
 		"taxa de contraste wcag",
@@ -16,6 +26,13 @@ export const metadata: Metadata = {
 		"daltonismo simulador",
 		"contraste de cores online",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Verificador%20de%20Contraste%20de%20Cores%20WCAG%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 const faq = [
@@ -27,7 +44,7 @@ const faq = [
 	{
 		question: "Qual é o mínimo de contraste para acessibilidade?",
 		answer:
-			'O WCAG 2.1 define dois níveis: AA exige 4.5:1 para texto normal e 3:1 para texto grande (18pt+ ou 14pt+ bold). AAA exige 7:1 para texto normal e 4.5:1 para texto grande. A maioria dos projetos mira no nível AA como requisito mínimo.',
+			"O WCAG 2.1 define dois níveis: AA exige 4.5:1 para texto normal e 3:1 para texto grande (18pt+ ou 14pt+ bold). AAA exige 7:1 para texto normal e 4.5:1 para texto grande. A maioria dos projetos mira no nível AA como requisito mínimo.",
 	},
 	{
 		question: 'O que é "texto grande" no contexto WCAG?',
@@ -79,15 +96,20 @@ function SeoContent() {
 							mínimos. Não inclui critérios de contraste de cor.
 						</li>
 						<li>
-							<strong className="text-foreground">Nível AA (recomendado):</strong>{" "}
+							<strong className="text-foreground">
+								Nível AA (recomendado):
+							</strong>{" "}
 							4.5:1 para texto normal, 3:1 para texto grande e componentes de
 							interface. É o nível exigido pela maioria das legislações de
 							acessibilidade.
 						</li>
 						<li>
-							<strong className="text-foreground">Nível AAA (excelência):</strong>{" "}
-							7:1 para texto normal, 4.5:1 para texto grande. Garante legibilidade
-							máxima, inclusive para usuários com deficiência visual severa.
+							<strong className="text-foreground">
+								Nível AAA (excelência):
+							</strong>{" "}
+							7:1 para texto normal, 4.5:1 para texto grande. Garante
+							legibilidade máxima, inclusive para usuários com deficiência
+							visual severa.
 						</li>
 					</ul>
 				</div>
@@ -104,19 +126,21 @@ function SeoContent() {
 						HSL. O preview e os critérios atualizam em tempo real.
 					</p>
 					<p>
-						<strong className="text-foreground">2. Leia o resultado:</strong>{" "}
-						a taxa de contraste aparece em destaque no painel direito, seguida
-						de todos os critérios WCAG 2.1 com indicação de aprovação ou reprovação.
+						<strong className="text-foreground">2. Leia o resultado:</strong> a
+						taxa de contraste aparece em destaque no painel direito, seguida de
+						todos os critérios WCAG 2.1 com indicação de aprovação ou
+						reprovação.
 					</p>
 					<p>
-						<strong className="text-foreground">3. Use a sugestão:</strong>{" "}
-						se a combinação reprovar no nível AA para texto normal, a ferramenta
-						sugere automaticamente a cor de texto mais próxima que passa no critério.
+						<strong className="text-foreground">3. Use a sugestão:</strong> se a
+						combinação reprovar no nível AA para texto normal, a ferramenta
+						sugere automaticamente a cor de texto mais próxima que passa no
+						critério.
 					</p>
 					<p>
 						<strong className="text-foreground">4. Teste o daltonismo:</strong>{" "}
-						ative os simuladores para verificar como as cores aparecem para pessoas
-						com diferentes tipos de deficiência de percepção de cor.
+						ative os simuladores para verificar como as cores aparecem para
+						pessoas com diferentes tipos de deficiência de percepção de cor.
 					</p>
 				</div>
 			</section>

@@ -15,14 +15,12 @@ export async function GET(
 ) {
 	const { tipo, codMarca, codModelo, ano } = await params;
 	try {
-		const data = await getPreco(
-			tipo as TipoVeiculo,
-			codMarca,
-			codModelo,
-			ano,
-		);
+		const data = await getPreco(tipo as TipoVeiculo, codMarca, codModelo, ano);
 		return Response.json(data);
 	} catch {
-		return Response.json({ error: "Falha ao consultar preço" }, { status: 500 });
+		return Response.json(
+			{ error: "Falha ao consultar preço" },
+			{ status: 500 },
+		);
 	}
 }

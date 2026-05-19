@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Consulta de CEP Online Grátis | Ferramenta Ninja",
 	description:
 		"Consulte CEP de qualquer endereço do Brasil gratuitamente. Obtenha logradouro, bairro, cidade e UF em segundos, com dados atualizados dos Correios.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Consulta%20de%20CEP%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"consulta cep",
 		"buscar cep",
@@ -14,6 +23,13 @@ export const metadata: Metadata = {
 		"endereço por cep",
 		"viacep",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Consulta%20de%20CEP%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

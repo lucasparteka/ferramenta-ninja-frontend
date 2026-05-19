@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Calculadora de Dias Úteis Online | Ferramenta Ninja",
 	description:
 		"Calcule dias úteis entre duas datas ou adicione dias úteis a uma data. Inclui feriados nacionais brasileiros e facultativos. Gratuito e sem cadastro.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Calculadora%20de%20Dias%20%C3%9Ateis%20Online%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"calculadora de dias úteis",
 		"dias úteis brasil",
@@ -15,6 +24,13 @@ export const metadata: Metadata = {
 		"prazo dias úteis",
 		"calendário comercial",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Calculadora%20de%20Dias%20%C3%9Ateis%20Online%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 const faq = [

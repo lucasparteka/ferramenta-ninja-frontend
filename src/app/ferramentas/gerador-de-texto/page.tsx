@@ -8,6 +8,22 @@ export const metadata: Metadata = {
 		"Gerador de Texto Online Grátis: Lorem Ipsum e Texto Aleatório | Ferramenta Ninja",
 	description:
 		"Gere Lorem Ipsum ou texto aleatório em palavras, frases ou parágrafos. Ferramenta gratuita para designers, desenvolvedores e criadores de conteúdo.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Gerador%20de%20Texto%20Online%20Gr%C3%A1tis%3A%20Lorem%20Ipsum%20e%20Texto%20Aleat%C3%B3rio%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Gerador%20de%20Texto%20Online%20Gr%C3%A1tis%3A%20Lorem%20Ipsum%20e%20Texto%20Aleat%C3%B3rio%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

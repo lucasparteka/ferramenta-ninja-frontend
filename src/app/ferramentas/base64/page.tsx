@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Base64 Encode e Decode Online Grátis | Ferramenta Ninja",
 	description:
 		"Codifique e decodifique texto para Base64 online. Ferramenta gratuita, sem cadastro e 100% no navegador. Suporte a caracteres especiais e UTF-8.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Base64%20Encode%20e%20Decode%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Base64%20Encode%20e%20Decode%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 const faq = [

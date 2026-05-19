@@ -95,10 +95,24 @@ export async function generateTerminationPdf(
 		valueColor = INK,
 	) {
 		const safeValue = sanitizePdfText(value);
-		drawText(label, marginX, yPos, 9, labelMuted ? regular : regular, labelMuted ? MUTED : INK);
+		drawText(
+			label,
+			marginX,
+			yPos,
+			9,
+			labelMuted ? regular : regular,
+			labelMuted ? MUTED : INK,
+		);
 		const valueFont = valueBold ? bold : regular;
 		const valueWidth = valueFont.widthOfTextAtSize(safeValue, 9);
-		drawText(safeValue, pageWidth - marginX - valueWidth, yPos, 9, valueFont, valueColor);
+		drawText(
+			safeValue,
+			pageWidth - marginX - valueWidth,
+			yPos,
+			9,
+			valueFont,
+			valueColor,
+		);
 	}
 
 	// ── Header ────────────────────────────────────────────────────────────────
@@ -145,7 +159,14 @@ export async function generateTerminationPdf(
 	for (const line of result.lines) {
 		ensureSpace(14);
 		const isDeduction = line.amount < 0;
-		drawRow(line.label, formatBRL(line.amount), y, isDeduction, false, isDeduction ? MUTED : INK);
+		drawRow(
+			line.label,
+			formatBRL(line.amount),
+			y,
+			isDeduction,
+			false,
+			isDeduction ? MUTED : INK,
+		);
 		y -= 14;
 	}
 
@@ -190,7 +211,10 @@ export async function generateTerminationPdf(
 		["Tempo de empresa", `${result.yearsAtCompany} ano(s) e ${months} mes(es)`],
 		["Aviso previo devido", `${result.noticeDays} dias`],
 		...(result.fgtsWithdrawable > 0
-			? ([["FGTS sacavel", formatBRL(result.fgtsWithdrawable)]] as [string, string][])
+			? ([["FGTS sacavel", formatBRL(result.fgtsWithdrawable)]] as [
+					string,
+					string,
+				][])
 			: []),
 		[
 			"Seguro-desemprego",
@@ -216,7 +240,8 @@ export async function generateTerminationPdf(
 	});
 	const disclaimer =
 		"Estimativa orientativa baseada na CLT vigente. Para casos com insalubridade,";
-	const disclaimer2 = "comissoes ou horas extras habituais, consulte um contador ou advogado.";
+	const disclaimer2 =
+		"comissoes ou horas extras habituais, consulte um contador ou advogado.";
 	drawText(disclaimer, marginX + 8, y - 8, 8, regular, MUTED);
 	drawText(disclaimer2, marginX + 8, y - 20, 8, regular, MUTED);
 

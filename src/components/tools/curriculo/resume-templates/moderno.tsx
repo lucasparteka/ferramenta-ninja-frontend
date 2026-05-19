@@ -128,9 +128,7 @@ export function ModernoTemplate({
 				{hasSummary && (
 					<section className="section">
 						<SectionTitle title="Resumo" />
-						<p className="text-sm leading-relaxed opacity-90">
-							{data.summary}
-						</p>
+						<p className="text-sm leading-relaxed opacity-90">{data.summary}</p>
 					</section>
 				)}
 				{hasExperiences && (

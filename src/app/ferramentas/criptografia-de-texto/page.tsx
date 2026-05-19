@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Criptografia de Texto Online Grátis | Ferramenta Ninja",
 	description:
 		"Cifre e decifre textos com AES-256-GCM, Base64 ou ROT13 diretamente no navegador. Sem cadastro, sem servidor — seus dados nunca saem do dispositivo.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Criptografia%20de%20Texto%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Criptografia%20de%20Texto%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

@@ -253,7 +253,11 @@ export function ImageCropper() {
 									alt="Imagem para recortar"
 									src={imgSrc}
 									onLoad={onImageLoad}
-									style={{ maxWidth: "100%", maxHeight: "600px", display: "block" }}
+									style={{
+										maxWidth: "100%",
+										maxHeight: "600px",
+										display: "block",
+									}}
 								/>
 							</ReactCrop>
 						</div>

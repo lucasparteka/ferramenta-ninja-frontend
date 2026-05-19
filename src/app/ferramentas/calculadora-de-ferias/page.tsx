@@ -7,6 +7,15 @@ export const metadata: Metadata = {
 	title: "Calculadora de Férias 2026 | Ferramenta Ninja",
 	description:
 		"Calcule o valor das férias com 1/3 constitucional, abono pecuniário e descontos de INSS e IRRF. Tabelas oficiais 2026.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Calculadora%20de%20F%C3%A9rias%202026%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"calculadora ferias",
 		"ferias 2026",
@@ -14,6 +23,13 @@ export const metadata: Metadata = {
 		"1/3 ferias",
 		"ferias proporcionais",
 	],
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Calculadora%20de%20F%C3%A9rias%202026%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

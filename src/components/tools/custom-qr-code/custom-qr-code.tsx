@@ -580,7 +580,10 @@ export function CustomQrCode({ initialTab, hideMode }: CustomQrCodeProps) {
 									<button
 										key={m.value}
 										type="button"
-										onClick={() => { setTab(m.value); setHasQr(false); }}
+										onClick={() => {
+											setTab(m.value);
+											setHasQr(false);
+										}}
 										className={cn(
 											"flex w-full items-center rounded-md px-2.5 py-2 text-left text-xs font-medium transition-colors",
 											tab === m.value

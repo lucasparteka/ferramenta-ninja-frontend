@@ -54,7 +54,9 @@ export function JWTDecoder() {
 							size="sm"
 						/>
 					</div>
-					<span className="font-mono text-[11px] text-muted-foreground">JWT</span>
+					<span className="font-mono text-[11px] text-muted-foreground">
+						JWT
+					</span>
 				</>
 			}
 			left={
@@ -88,15 +90,21 @@ export function JWTDecoder() {
 							</p>
 							<p className="font-mono text-[11px] break-all leading-relaxed">
 								<span className="text-primary/80">
-									{parts[0].length > 24 ? `${parts[0].slice(0, 24)}…` : parts[0]}
+									{parts[0].length > 24
+										? `${parts[0].slice(0, 24)}…`
+										: parts[0]}
 								</span>
 								<span className="text-muted-foreground">.</span>
 								<span className="text-success/80">
-									{parts[1].length > 24 ? `${parts[1].slice(0, 24)}…` : parts[1]}
+									{parts[1].length > 24
+										? `${parts[1].slice(0, 24)}…`
+										: parts[1]}
 								</span>
 								<span className="text-muted-foreground">.</span>
 								<span className="text-warning/80">
-									{parts[2].length > 16 ? `${parts[2].slice(0, 16)}…` : parts[2]}
+									{parts[2].length > 16
+										? `${parts[2].slice(0, 16)}…`
+										: parts[2]}
 								</span>
 							</p>
 						</div>
@@ -118,7 +126,9 @@ export function JWTDecoder() {
 								role="alert"
 								className="m-3 rounded-md bg-destructive/10 border border-destructive/20 p-3"
 							>
-								<p className="text-xs text-destructive font-mono">{result.error}</p>
+								<p className="text-xs text-destructive font-mono">
+									{result.error}
+								</p>
 							</div>
 						)}
 

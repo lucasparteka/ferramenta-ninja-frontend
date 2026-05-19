@@ -8,12 +8,28 @@ const VALID_TABS: QrTab[] = ["url", "wifi", "email", "phone", "pix"];
 
 type Props = {
 	searchParams: Promise<{ tab?: string }>;
+
+	twitter: {
+		card: "summary_large_image";
+		images: [
+			`/api/og?title=Gerador%20de%20QR%20Code%20Personalizado%20%7C%20Ferramenta%20Ninja`,
+		];
+	};
 };
 
 export const metadata: Metadata = {
 	title: "Gerador de QR Code Personalizado | Ferramenta Ninja",
 	description:
 		"Crie QR codes personalizados com cores, estilos, logo central e múltiplos tipos de conteúdo: URL, Wi-Fi, e-mail, telefone e PIX. Exporte em PNG, JPG ou SVG.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Gerador%20de%20QR%20Code%20Personalizado%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
 	keywords: [
 		"qr code personalizado",
 		"gerador de qr code",
@@ -94,7 +110,9 @@ function SeoContent() {
 	);
 }
 
-export default async function GeradorQrCodePersonalizadoPage({ searchParams }: Props) {
+export default async function GeradorQrCodePersonalizadoPage({
+	searchParams,
+}: Props) {
 	const { tab } = await searchParams;
 	const initialTab = VALID_TABS.includes(tab as QrTab) ? (tab as QrTab) : "url";
 

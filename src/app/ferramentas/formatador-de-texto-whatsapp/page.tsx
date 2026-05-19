@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Formatador de Texto para WhatsApp Online Grátis | Ferramenta Ninja",
 	description:
 		"Formate mensagens do WhatsApp com negrito, itálico, tachado e monoespaçado em segundos. Ferramenta gratuita, sem cadastro, funciona no celular.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Formatador%20de%20Texto%20para%20WhatsApp%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Formatador%20de%20Texto%20para%20WhatsApp%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

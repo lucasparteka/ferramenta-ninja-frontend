@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Gerador de CNPJ Válido Online Grátis | Ferramenta Ninja",
 	description:
 		"Gere CNPJs válidos para testes e desenvolvimento. Os números gerados não pertencem a empresas reais. Ferramenta gratuita, sem cadastro.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Gerador%20de%20CNPJ%20V%C3%A1lido%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Gerador%20de%20CNPJ%20V%C3%A1lido%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Converter CSV para SQL Online Grátis | Ferramenta Ninja",
 	description:
 		"Converta arquivos CSV em comandos SQL INSERT diretamente no navegador. Suporte a MySQL, PostgreSQL, SQLite, Oracle e SQL Server. Sem cadastro, sem enviar dados.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Converter%20CSV%20para%20SQL%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Converter%20CSV%20para%20SQL%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 function SeoContent() {

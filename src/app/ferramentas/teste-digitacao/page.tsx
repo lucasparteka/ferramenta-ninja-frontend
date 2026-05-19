@@ -7,6 +7,22 @@ export const metadata: Metadata = {
 	title: "Teste de Digitação Online Grátis | Ferramenta Ninja",
 	description:
 		"Meça sua velocidade de digitação em WPM e CPM. Teste de digitação online em português, com precisão e tempo real. Ferramenta gratuita.",
+	openGraph: {
+		images: [
+			{
+				url: `/api/og?title=Teste%20de%20Digita%C3%A7%C3%A3o%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+				width: 1200,
+				height: 630,
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: [
+			`/api/og?title=Teste%20de%20Digita%C3%A7%C3%A3o%20Online%20Gr%C3%A1tis%20%7C%20Ferramenta%20Ninja`,
+		],
+	},
 };
 
 const faq = [

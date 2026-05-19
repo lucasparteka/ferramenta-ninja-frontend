@@ -32,6 +32,7 @@ import {
 	HandCoins,
 	Hash,
 	Image,
+	KeyRound,
 	Keyboard,
 	Layout,
 	LayoutGrid,
@@ -50,6 +51,7 @@ import {
 	Package,
 	Palette,
 	Percent,
+	Pipette,
 	Pi,
 	PiggyBank,
 	QrCode,
@@ -714,6 +716,15 @@ export const categories: ToolCategory[] = [
 				tags: ["seguranca", "hash", "criptografia"],
 				intent: "convert",
 			},
+			{
+				name: "Decodificador JWT",
+				href: "/ferramentas/decodificador-jwt",
+				description: "Decodifique tokens JWT e visualize header, payload e assinatura",
+				icon: KeyRound,
+				tags: ["jwt", "json web token", "decodificador", "auth", "segurança", "desenvolvedor"],
+				intent: "analyze",
+				weight: 1,
+			},
 		],
 	},
 	{
@@ -1074,6 +1085,16 @@ export const categories: ToolCategory[] = [
 				icon: Regex,
 				tags: ["regex", "regexp", "expressão regular", "desenvolvedor", "programação"],
 				intent: "analyze",
+				weight: 1,
+			},
+			{
+				name: "Conversor de cores",
+				href: "/ferramentas/conversor-de-cores",
+				description:
+					"Converta entre HEX, RGB, HSL, HSV e CMYK com preview em tempo real",
+				icon: Pipette,
+				tags: ["cor", "hex", "rgb", "hsl", "cmyk", "color converter", "desenvolvedor"],
+				intent: "convert",
 				weight: 1,
 			},
 			{

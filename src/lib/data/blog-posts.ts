@@ -5,6 +5,7 @@ import { post as ferias } from "@/content/blog/ferias-clt-guia-completo";
 import { post as rescisao } from "@/content/blog/como-calcular-rescisao-trabalhista";
 import { post as cdi } from "@/content/blog/o-que-e-cdi-como-calcular-rendimento";
 import { post as qrPix } from "@/content/blog/como-criar-qr-code-pix";
+import { post as fipe } from "@/content/blog/tabela-fipe-como-consultar";
 
 export type BlogPost = {
 	slug: string;
@@ -19,6 +20,7 @@ export type BlogPost = {
 };
 
 export const blogPosts: BlogPost[] = [
+	fipe,
 	qrPix,
 	cdi,
 	rescisao,

@@ -4,12 +4,15 @@
 
 ## Contexto
 
-O blog tem apenas **3 artigos publicados**, todos na categoria Trabalhista. O site possui 98 ferramentas cobrindo finanças, QR code, PDF, imagem, validadores, geradores e mais — mas fica invisível para qualquer keyword informacional fora do cluster trabalhista.
+O blog tem **6 artigos publicados**, cobrindo Trabalhista, Financeiro e QR Code. O site possui 98 ferramentas cobrindo finanças, QR code, PDF, imagem, validadores, geradores e mais — mas fica invisível para qualquer keyword informacional fora do cluster trabalhista.
 
 **Artigos já publicados:**
-- `13-salario-como-calcular` → Trabalhista
-- `como-calcular-salario-liquido` → Trabalhista
-- `ferias-clt-guia-completo` → Trabalhista
+- ✅ `13-salario-como-calcular` → Trabalhista
+- ✅ `como-calcular-salario-liquido` → Trabalhista
+- ✅ `ferias-clt-guia-completo` → Trabalhista
+- ✅ `como-calcular-rescisao-trabalhista` → Trabalhista
+- ✅ `o-que-e-cdi-como-calcular-rendimento` → Financeiro
+- ✅ `como-criar-qr-code-pix` → QR Code
 
 **Estratégia:** cada artigo novo deve:
 1. Responder uma dúvida de alto volume de busca no Brasil
@@ -26,10 +29,10 @@ Artigos com maior potencial de tráfego orgânico e alinhamento direto com ferra
 
 | # | Título | Slug | Categoria | Ferramenta(s) | Keywords-alvo |
 |---|--------|------|-----------|---------------|---------------|
-| 1 | Como calcular rescisão trabalhista passo a passo | `como-calcular-rescisao-trabalhista` | Trabalhista | `calculadora-de-rescisao` | calcular rescisão, rescisão CLT, quanto recebo na demissão |
-| 2 | O que é CDI e como calcular o rendimento das suas aplicações | `o-que-e-cdi-como-calcular-rendimento` | Financeiro | `rendimento-cdi-selic` | o que é CDI, rendimento CDI, CDI vs poupança |
-| 3 | Como criar QR Code PIX para receber pagamentos | `como-criar-qr-code-pix` | QR Code | `gerador-de-qr-code-pix` | QR code PIX, criar QR code PIX, QR code para pagamento |
-| 4 | Tabela FIPE: como consultar o valor do seu carro gratuitamente | `tabela-fipe-como-consultar` | Consultas | `tabela-fipe` | tabela FIPE, consultar FIPE, valor do carro FIPE |
+| 1 | ✅ Como calcular rescisão trabalhista passo a passo | `como-calcular-rescisao-trabalhista` | Trabalhista | `calculadora-de-rescisao` | calcular rescisão, rescisão CLT, quanto recebo na demissão |
+| 2 | ✅ O que é CDI e como calcular o rendimento das suas aplicações | `o-que-e-cdi-como-calcular-rendimento` | Financeiro | `rendimento-cdi-selic` | o que é CDI, rendimento CDI, CDI vs poupança |
+| 3 | ✅ Como criar QR Code PIX para receber pagamentos | `como-criar-qr-code-pix` | QR Code | `gerador-de-qr-code-pix` | QR code PIX, criar QR code PIX, QR code para pagamento |
+| 4 | ✅ Tabela FIPE: como consultar o valor do seu carro gratuitamente | `tabela-fipe-como-consultar` | Consultas | `tabela-fipe` | tabela FIPE, consultar FIPE, valor do carro FIPE |
 | 5 | Como calcular hora extra: regras da CLT e exemplos práticos | `como-calcular-hora-extra` | Trabalhista | `calculadora-de-hora-extra` | calcular hora extra, hora extra CLT, percentual hora extra |
 | 6 | CNPJ: como consultar, validar e entender o que cada número significa | `cnpj-como-consultar-e-validar` | Consultas | `consulta-cnpj`, `validador-de-cnpj` | consultar CNPJ, validar CNPJ, situação CNPJ |
 | 7 | CEP: como consultar endereço por CEP gratuitamente | `cep-como-consultar-endereco` | Consultas | `consulta-cep` | consultar CEP, CEP por endereço, busca CEP |
@@ -117,8 +120,8 @@ Artigos de nicho com menor volume mas boa intenção de uso e baixa concorrênci
 
 | Semana | Artigos | Tier |
 |--------|---------|------|
-| 1 | #1 Rescisão + #2 CDI | T1 |
-| 2 | #3 QR PIX + #7 CEP | T1 |
+| 1 | ✅ #1 Rescisão + ✅ #2 CDI | T1 |
+| 2 | ✅ #3 QR PIX + #7 CEP | T1 |
 | 3 | #4 FIPE + #6 CNPJ | T1 |
 | 4 | #5 Hora extra + #9 Financiamento | T1 |
 | 5 | #8 Currículo + #10 IMC | T1 |

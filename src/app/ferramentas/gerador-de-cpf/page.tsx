@@ -168,6 +168,7 @@ function SeoContent() {
 export default function GeradorDeCpfPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/gerador-de-cpf"
 			title="Gerador de CPF Válido Online Grátis"

@@ -199,6 +199,7 @@ function SeoContent() {
 export default function RemoverDuplicadosPage() {
 	return (
 		<PageLayout
+			maxWidth="1536"
 			compact
 			toolHref="/ferramentas/remover-duplicados"
 			title="Remover Linhas Duplicadas Online Grátis"

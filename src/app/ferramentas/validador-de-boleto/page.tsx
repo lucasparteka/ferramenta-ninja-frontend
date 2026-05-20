@@ -123,6 +123,7 @@ function SeoContent() {
 export default function ValidadorBoletoPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			toolHref="/ferramentas/validador-de-boleto"
 			title="Validador de Boleto"
 			description="Confira a linha digitável e extraia valor, vencimento e código de barras."

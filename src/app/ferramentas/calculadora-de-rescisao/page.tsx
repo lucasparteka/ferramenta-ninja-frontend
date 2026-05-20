@@ -155,6 +155,7 @@ function SeoContent() {
 export default function CalculadoraRescisaoPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/calculadora-de-rescisao"
 			title="Calculadora de rescisão trabalhista"

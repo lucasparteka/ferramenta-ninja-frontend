@@ -167,6 +167,7 @@ function SeoContent() {
 export default function GeradorDeTextoPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/gerador-de-texto"
 			title="Gerador de Texto Online (Lorem Ipsum e Texto Aleatório)"

@@ -111,6 +111,7 @@ function SeoContent() {
 export default function CompoundInterestPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			toolHref="/ferramentas/calculadora-juros-compostos"
 			title="Calculadora de Juros Compostos"
 			description="Simule investimentos com aportes mensais e veja a evolução do patrimônio."

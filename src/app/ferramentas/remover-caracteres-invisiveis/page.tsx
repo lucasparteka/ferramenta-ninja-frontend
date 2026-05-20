@@ -83,6 +83,7 @@ function SeoContent() {
 export default function Page() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/remover-caracteres-invisiveis"
 			title="Remover Caracteres Invisíveis"

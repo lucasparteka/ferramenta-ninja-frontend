@@ -101,6 +101,7 @@ function SeoContent() {
 export default function GeradorMetaTagsPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/gerador-meta-tags"
 			title="Gerador de Meta Tags"

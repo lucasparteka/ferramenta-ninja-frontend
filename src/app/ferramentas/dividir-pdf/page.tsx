@@ -169,6 +169,7 @@ function SeoContent() {
 export default function DividirPDFPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			toolHref="/ferramentas/dividir-pdf"
 			title="Dividir PDF Online Grátis"
 			description="Extraia páginas específicas ou divida um PDF em partes no navegador. Selecione o arquivo, escolha as páginas e baixe o resultado."

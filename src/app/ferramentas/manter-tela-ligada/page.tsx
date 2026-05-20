@@ -149,6 +149,7 @@ function SeoContent() {
 export default function ManterTelaLigadaPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/manter-tela-ligada"
 			title="Manter Tela Ligada"

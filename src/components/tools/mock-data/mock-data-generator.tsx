@@ -199,9 +199,9 @@ export function MockDataGenerator() {
 	}
 
 	return (
-		<div className="grid grid-cols-1 gap-0 items-start lg:grid-cols-[1fr_360px] border border-border rounded-md overflow-hidden">
+		<div className="grid grid-cols-1 gap-0 items-start lg:grid-cols-2 border border-border rounded-md overflow-hidden">
 			{/* Coluna esquerda — formulário */}
-			<div className="bg-card flex flex-col h-full">
+			<div className="bg-card flex flex-col h-full xl:min-h-120">
 				<PaneHeader
 					title="Gerador de Dados Mock"
 					badge={<Chip tone="neutral">DADOS</Chip>}
@@ -307,7 +307,7 @@ export function MockDataGenerator() {
 			{/* Coluna direita — resultado */}
 			<aside className="flex h-full lg:border-l max-lg:border-t border-border flex-col">
 				{!output ? (
-					<div className="flex flex-col items-center justify-center gap-2 p-6 text-center min-h-[12rem]">
+					<div className="flex flex-col items-center justify-center gap-2 p-6 text-center h-full bg-card">
 						<p className="text-sm text-muted-foreground">
 							Configure e clique em Gerar para obter dados
 						</p>

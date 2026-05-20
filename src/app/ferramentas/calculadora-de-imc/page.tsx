@@ -108,6 +108,7 @@ function SeoContent() {
 export default function BmiCalculatorPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/calculadora-de-imc"
 			title="Calculadora de IMC"

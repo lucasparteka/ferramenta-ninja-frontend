@@ -195,6 +195,7 @@ function SeoContent() {
 export default function ComprimirPDFPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			toolHref="/ferramentas/comprimir-pdf"
 			title="Comprimir PDF Online Grátis"
 			description="Reduza o tamanho de arquivos PDF diretamente no navegador. Selecione o nível de compressão e veja a redução de tamanho antes de baixar."

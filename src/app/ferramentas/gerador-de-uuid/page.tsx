@@ -243,6 +243,7 @@ function SeoContent() {
 export default function GeradorDeUuidPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/gerador-de-uuid"
 			title="Gerador de UUID Online"

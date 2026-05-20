@@ -261,6 +261,7 @@ function SeoContent() {
 export default function CalculadoraSalarioLiquidoPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/calculadora-salario-liquido"
 			title="Calculadora de Salário Líquido"

@@ -128,6 +128,7 @@ function SeoContent() {
 export default function WorkHoursPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/calcular-horas-trabalhadas"
 			title="Calculadora de Horas Trabalhadas Online"

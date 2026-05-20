@@ -111,6 +111,7 @@ function SeoContent() {
 export default function AgeCalculatorPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/calculadora-de-idade"
 			title="Calculadora de Idade e Datas Online"

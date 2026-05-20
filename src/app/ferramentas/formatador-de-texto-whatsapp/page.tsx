@@ -195,6 +195,7 @@ function SeoContent() {
 export default function FormatadorWhatsAppPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			toolHref="/ferramentas/formatador-de-texto-whatsapp"
 			title="Formatador de Texto para WhatsApp Online"
 			description="Escreva ou cole sua mensagem, aplique negrito, itálico, tachado ou monoespaçado e copie com um clique."

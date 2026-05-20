@@ -120,6 +120,7 @@ function SeoContent() {
 export default function LeitorDeQrCodePage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/leitor-de-qr-code"
 			title="Leitor de QR Code Online"

@@ -198,6 +198,7 @@ function SeoContent() {
 export default function GeradorDeCartaoDeCreditoPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			toolHref="/ferramentas/gerador-de-cartao-de-credito"
 			title="Gerador de Cartão de Crédito Online Grátis"
 			description="Gere números de cartão de crédito válidos para testes com Visa, Mastercard, American Express, Elo e Hipercard. Os números são matematicamente corretos e destinados exclusivamente a fins de desenvolvimento."

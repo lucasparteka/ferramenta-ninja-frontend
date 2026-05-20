@@ -121,6 +121,7 @@ function SeoContent() {
 export default function LoanSimulatorPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/simulador-financiamento"
 			title="Simulador de Financiamento"

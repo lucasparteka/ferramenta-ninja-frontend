@@ -201,6 +201,7 @@ function SeoContent() {
 export default function ConversorDeTextoPage() {
 	return (
 		<PageLayout
+			maxWidth="1536"
 			compact
 			toolHref="/ferramentas/conversor-de-texto"
 			title="Conversor de Texto Online Grátis"

@@ -231,6 +231,7 @@ function SeoContent() {
 export default function CodigoBinarioPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/codigo-binario"
 			title="Conversor de Código Binário Online Grátis"

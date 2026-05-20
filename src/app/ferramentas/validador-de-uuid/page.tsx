@@ -138,6 +138,7 @@ function SeoContent() {
 export default function ValidadorDeUuidPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/validador-de-uuid"
 			title="Validador de UUID Online"

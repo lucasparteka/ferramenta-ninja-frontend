@@ -212,6 +212,7 @@ function SeoContent() {
 export default function GeradorDeCnpjPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/gerador-de-cnpj"
 			title="Gerador de CNPJ Válido Online Grátis"

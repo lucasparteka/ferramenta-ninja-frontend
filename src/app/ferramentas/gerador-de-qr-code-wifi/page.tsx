@@ -101,6 +101,7 @@ function SeoContent() {
 export default function GeradorQrCodeWifiPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			toolHref="/ferramentas/gerador-de-qr-code-wifi"
 			title="Gerador de QR Code Wi-Fi"
 			description="Crie QR codes para compartilhar sua rede Wi-Fi com um escaneamento. Personalize cores e estilos. Exporte em PNG, JPG ou SVG."

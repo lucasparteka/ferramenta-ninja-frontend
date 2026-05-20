@@ -105,6 +105,7 @@ function SeoContent() {
 export default function CronometroOnlinePage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/cronometro-online"
 			title="Cronômetro Online"

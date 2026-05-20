@@ -53,7 +53,7 @@ export function CsvJsonConverter() {
 							value={input}
 							onChange={(e) => setInput(e.target.value)}
 							placeholder="Cole aqui seu CSV ou JSON — o modo é detectado automaticamente..."
-							className="flex-1 min-h-[280px] resize-none bg-transparent p-3 font-mono text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+							className="flex-1 min-h-90 resize-none bg-card p-3 font-mono text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
 							spellCheck={false}
 						/>
 					</>
@@ -73,7 +73,7 @@ export function CsvJsonConverter() {
 							/>
 						</div>
 
-						<div className="flex-1 min-h-[280px] bg-muted/20 p-3">
+						<div className="flex-1 min-h-90 bg-card p-3">
 							{errors.length > 0 ? (
 								<div className="space-y-1">
 									{errors.map((err) => (

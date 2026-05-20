@@ -142,6 +142,7 @@ function SeoContent() {
 export default function GeradorDeCodigoDeBarrasPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/gerador-de-codigo-de-barras"
 			title="Gerador de Código de Barras 1D"

@@ -166,6 +166,7 @@ function SeoContent() {
 export default function SorteioOnlinePage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/sorteio-online"
 			title="Sorteio Online Grátis (Sortear Nomes e Números)"

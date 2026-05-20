@@ -58,6 +58,7 @@ function SeoContent() {
 export default function Page() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/remover-quebras-de-linhas"
 			title="Remover Quebras de Linha"

@@ -172,6 +172,7 @@ function SeoContent() {
 export default function CalculadoraAdicionalNoturnoPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/calculadora-adicional-noturno"
 			title="Calculadora de Adicional Noturno"

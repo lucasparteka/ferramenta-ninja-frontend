@@ -193,6 +193,7 @@ function SeoContent() {
 export default function GeradorDeDadosMockPage() {
 	return (
 		<PageLayout
+			maxWidth="1800"
 			toolHref="/ferramentas/gerador-de-dados-mock"
 			title="Gerador de Dados Mock Online"
 			description="Gere dados mock realistas em JSON e CSV para testes, prototipação e desenvolvimento. Usuários, produtos, API responses e edge cases."
@@ -200,7 +201,6 @@ export default function GeradorDeDadosMockPage() {
 				<RelatedTools currentHref="/ferramentas/gerador-de-dados-mock" />
 			}
 			extraContent={<SeoContent />}
-			compact
 		>
 			<MockDataGenerator />
 		</PageLayout>

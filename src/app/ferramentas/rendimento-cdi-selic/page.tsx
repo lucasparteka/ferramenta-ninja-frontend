@@ -122,6 +122,7 @@ function SeoContent() {
 export default function FixedIncomePage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/rendimento-cdi-selic"
 			title="Calculadora de Rendimento CDI/Selic"

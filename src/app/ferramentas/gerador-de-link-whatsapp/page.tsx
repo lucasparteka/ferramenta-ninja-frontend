@@ -79,6 +79,7 @@ const faq = [
 export default function GeradorDeLinkWhatsAppPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/gerador-de-link-whatsapp"
 			title="Gerador de Link do WhatsApp"

@@ -120,6 +120,7 @@ function SeoContent() {
 export default function LimparTextoPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/limpar-texto"
 			title="Limpador de Texto Avançado"

@@ -102,6 +102,7 @@ function SeoContent() {
 export default function GeradorQrCodeTelefonePage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			toolHref="/ferramentas/gerador-de-qr-code-telefone"
 			title="Gerador de QR Code para Telefone"
 			description="Crie QR codes que iniciam uma ligação com um escaneamento. Personalize cores e estilos. Exporte em PNG, JPG ou SVG."

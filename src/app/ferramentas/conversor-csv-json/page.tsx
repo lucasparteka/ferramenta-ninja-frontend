@@ -115,7 +115,7 @@ function SeoContent() {
 export default function Page() {
 	return (
 		<PageLayout
-			compact
+			maxWidth="1920"
 			toolHref="/ferramentas/conversor-csv-json"
 			title="Conversor CSV ↔ JSON"
 			description="Converta CSV em JSON ou JSON em CSV com validação visual e correção de erros."

@@ -135,6 +135,7 @@ function SeoContent() {
 export default function ValidadorDeCpfPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/validador-de-cpf"
 			title="Validador de CPF Online Grátis"

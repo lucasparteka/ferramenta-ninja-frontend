@@ -112,6 +112,7 @@ function SeoContent() {
 export default function TesteDigitacaoPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/teste-digitacao"
 			title="Teste de Digitação"

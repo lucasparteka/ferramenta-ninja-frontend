@@ -90,6 +90,7 @@ const faq = [
 export default function BaixarThumbnailYoutubePage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/baixar-thumbnail-youtube"
 			title="Baixar Thumbnail do YouTube"

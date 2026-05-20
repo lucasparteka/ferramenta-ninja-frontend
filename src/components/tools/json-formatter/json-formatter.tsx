@@ -215,7 +215,7 @@ export function JsonFormatter() {
 						value={input}
 						onChange={(e) => handleInputChange(e.target.value)}
 						placeholder='{"exemplo": "cole seu JSON aqui"}'
-						className="flex-1 min-h-[280px] resize-none bg-transparent p-3 font-mono text-sm"
+						className="flex-1 min-h-90 resize-none bg-transparent p-3 font-mono text-sm"
 						spellCheck={false}
 					/>
 				</>
@@ -243,7 +243,7 @@ export function JsonFormatter() {
 							/>
 						}
 					/>
-					<div className="flex-1 min-h-[280px] bg-muted/20 p-3 overflow-auto">
+					<div className="flex-1 min-h-90 bg-card p-3 overflow-auto">
 						{hasResult ? (
 							<pre
 								className="font-mono text-sm whitespace-pre-wrap break-all select-all"

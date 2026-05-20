@@ -102,6 +102,7 @@ function SeoContent() {
 export default function GeradorQrCodeEmailPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			toolHref="/ferramentas/gerador-de-qr-code-email"
 			title="Gerador de QR Code para E-mail"
 			description="Crie QR codes que abrem o app de e-mail com destinatário, assunto e corpo pré-preenchidos. Exporte em PNG, JPG ou SVG."

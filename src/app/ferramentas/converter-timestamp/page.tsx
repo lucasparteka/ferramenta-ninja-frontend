@@ -96,6 +96,7 @@ function SeoContent() {
 export default function ConverterTimestampPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/converter-timestamp"
 			title="Converter Timestamp"

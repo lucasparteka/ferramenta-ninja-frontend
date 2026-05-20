@@ -127,6 +127,7 @@ function SeoContent() {
 export default function ContadorDeCaracteresPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/contador-de-caracteres"
 			title="Contador de Caracteres"

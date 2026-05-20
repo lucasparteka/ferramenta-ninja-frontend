@@ -146,6 +146,7 @@ function SeoContent() {
 export default function VacationCalculatorPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/calculadora-de-ferias"
 			title="Calculadora de Férias"

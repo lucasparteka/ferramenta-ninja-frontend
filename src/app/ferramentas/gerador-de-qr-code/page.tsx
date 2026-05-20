@@ -100,6 +100,7 @@ function SeoContent() {
 export default function GeradorQrCodePage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			toolHref="/ferramentas/gerador-de-qr-code"
 			title="Gerador de QR Code para URL e Texto"
 			description="Crie QR codes para links e textos com cores e estilos personalizados. Exporte em PNG, JPG ou SVG."

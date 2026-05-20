@@ -127,6 +127,7 @@ function SeoContent() {
 export default function ChristmasBonusPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/calculadora-13-salario"
 			title="Calculadora de 13º Salário"

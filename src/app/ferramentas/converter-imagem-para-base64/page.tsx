@@ -87,6 +87,7 @@ const faq = [
 export default function ConverterImagemParaBase64Page() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			toolHref="/ferramentas/converter-imagem-para-base64"
 			title="Converter Imagem para Base64"
 			description="Converta imagens para Base64 online de forma gratuita. Suporte a PNG, JPG, GIF, SVG e WebP."

@@ -99,6 +99,7 @@ const faq = [
 export default function GeradorDeHashPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/gerador-de-hash"
 			title="Gerador de Hash Online"

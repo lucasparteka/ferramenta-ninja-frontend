@@ -135,6 +135,7 @@ function SeoContent() {
 export default function NumeroPorExtensoPage() {
 	return (
 		<PageLayout
+			maxWidth="1400"
 			compact
 			toolHref="/ferramentas/numero-por-extenso"
 			title="Número por Extenso em Reais"

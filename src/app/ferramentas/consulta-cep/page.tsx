@@ -115,6 +115,7 @@ function SeoContent() {
 export default function ConsultaCepPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			toolHref="/ferramentas/consulta-cep"
 			title="Consulta de CEP Online"
 			description="Digite um CEP e obtenha o endereço completo em segundos. Consulta gratuita com dados do ViaCEP."

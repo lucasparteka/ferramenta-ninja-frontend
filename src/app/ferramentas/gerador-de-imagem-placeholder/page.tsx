@@ -163,6 +163,7 @@ function SeoContent() {
 export default function GeradorDePlaceholderPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			toolHref="/ferramentas/gerador-de-imagem-placeholder"
 			title="Gerador de Imagem Placeholder"
 			description="Crie imagens de placeholder com tamanho, cor e texto personalizados para protótipos e layouts. Download PNG e Data URI, processamento 100% local."

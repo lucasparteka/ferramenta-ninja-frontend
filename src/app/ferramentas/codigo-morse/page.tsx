@@ -259,6 +259,7 @@ function SeoContent() {
 export default function CodigoMorsePage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/codigo-morse"
 			title="Conversor de Código Morse Online Grátis"

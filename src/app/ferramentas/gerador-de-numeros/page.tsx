@@ -179,6 +179,7 @@ function SeoContent() {
 export default function GeradorDeNumerosPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/gerador-de-numeros"
 			title="Gerador de Números Aleatórios Online Grátis"

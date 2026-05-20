@@ -102,6 +102,7 @@ function SeoContent() {
 export default function GeradorQrCodePixPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			toolHref="/ferramentas/gerador-de-qr-code-pix"
 			title="Gerador de QR Code PIX"
 			description="Crie QR codes PIX válidos para pagamento com CPF, CNPJ, celular, e-mail ou chave aleatória. Exporte em PNG, JPG ou SVG."

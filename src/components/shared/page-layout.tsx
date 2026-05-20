@@ -10,11 +10,22 @@ import {
 import { Breadcrumb } from "./breadcrumb";
 import { CategoryToolsSection } from "./category-tools-section";
 
+type ToolMaxWidth = "1280" | "1400" | "1536" | "1800" | "1920";
+
+const MAX_WIDTH_CLASSES: Record<ToolMaxWidth, string> = {
+	"1280": "max-w-7xl",
+	"1400": "max-w-[1400px]",
+	"1536": "max-w-screen-2xl",
+	"1800": "max-w-[1800px]",
+	"1920": "max-w-[1920px]",
+};
+
 type PageLayoutProps = {
 	title: string;
 	description: string;
 	children: React.ReactNode;
 	toolHref?: string;
+	maxWidth?: ToolMaxWidth;
 	compact?: boolean;
 	faq?: FaqItem[];
 	relatedTools?: React.ReactNode;
@@ -26,10 +37,10 @@ export function PageLayout({
 	description,
 	children,
 	toolHref,
+	maxWidth,
 	faq,
 	relatedTools,
 	extraContent,
-	compact,
 }: PageLayoutProps) {
 	const tool = toolHref ? findToolByHref(toolHref) : undefined;
 	const category = toolHref ? findCategoryByToolHref(toolHref) : undefined;
@@ -45,50 +56,57 @@ export function PageLayout({
 		: [];
 
 	return (
-		<div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-			{tool && breadcrumbs.length > 0 && <Breadcrumb items={breadcrumbs} />}
-
-			<div className="mb-6 space-y-1">
-				<h1 className="text-2xl font-semibold tracking-tight text-foreground">
-					{title}
-				</h1>
-				<p className="text-sm text-muted-foreground max-w-xl lg:mt-2">
-					{description}
-				</p>
-			</div>
-			{/* <div className="border-t border-border my-6" /> */}
-			{compact
-				? //
-					children
-				: children}
-
-			{toolHref && <CategoryToolsSection currentHref={toolHref} />}
-
-			{relatedTools && <div className="mt-12">{relatedTools}</div>}
-
-			{extraContent && (
-				<div className="mt-12 space-y-8 text-muted-foreground">
-					{extraContent}
+		<>
+			<div className="mx-auto max-w-7xl flex flex-col my-3 xl:my-8 justify-center p-4">
+				{tool && breadcrumbs.length > 0 && <Breadcrumb items={breadcrumbs} />}
+				<div className="flex flex-col xl:justify-center">
+					<h1 className="text-2xl xl:text-4xl xl:text-center font-semibold tracking-tight text-foreground">
+						{title}
+					</h1>
+					<p className="text-sm xl:text-base xl:text-center text-muted-foreground lg:mt-2">
+						{description}
+					</p>
 				</div>
-			)}
+			</div>
 
-			{faq && faq.length > 0 && <FaqSection items={faq} />}
+			<div
+				className={[
+					maxWidth ? `mx-auto ${MAX_WIDTH_CLASSES[maxWidth]}` : "mx-auto",
+					"px-4 sm:px-6 lg:px-8",
+				].join(" ")}
+			>
+				{children}
+			</div>
 
-			{tool && (
-				<>
-					<JsonLd
-						data={webApplicationSchema({
-							name: tool.name,
-							description: tool.description,
-							href: tool.href,
-							category: category?.name,
-						})}
-					/>
-					<JsonLd data={breadcrumbSchema(breadcrumbs)} />
-				</>
-			)}
-			{faq && faq.length > 0 && <JsonLd data={faqSchema(faq)} />}
-		</div>
+			<div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
+				{toolHref && <CategoryToolsSection currentHref={toolHref} />}
+
+				{relatedTools && <div className="mt-12">{relatedTools}</div>}
+
+				{extraContent && (
+					<div className="mt-12 space-y-8 text-muted-foreground">
+						{extraContent}
+					</div>
+				)}
+
+				{faq && faq.length > 0 && <FaqSection items={faq} />}
+
+				{tool && (
+					<>
+						<JsonLd
+							data={webApplicationSchema({
+								name: tool.name,
+								description: tool.description,
+								href: tool.href,
+								category: category?.name,
+							})}
+						/>
+						<JsonLd data={breadcrumbSchema(breadcrumbs)} />
+					</>
+				)}
+				{faq && faq.length > 0 && <JsonLd data={faqSchema(faq)} />}
+			</div>
+		</>
 	);
 }
 

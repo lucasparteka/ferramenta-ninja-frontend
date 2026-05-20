@@ -154,6 +154,7 @@ function SeoContent() {
 export default function ConversorTemperaturaPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/conversor-de-temperatura"
 			title="Conversor de Temperatura"

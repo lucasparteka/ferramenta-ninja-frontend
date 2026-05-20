@@ -136,6 +136,7 @@ function SeoContent() {
 export default function ValidadorDeCnpjPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/validador-de-cnpj"
 			title="Validador de CNPJ Online Grátis"

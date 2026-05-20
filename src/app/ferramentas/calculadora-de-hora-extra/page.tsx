@@ -113,6 +113,7 @@ function SeoContent() {
 export default function OvertimeCalculatorPage() {
 	return (
 		<PageLayout
+			maxWidth="1280"
 			compact
 			toolHref="/ferramentas/calculadora-de-hora-extra"
 			title="Calculadora de Hora Extra"

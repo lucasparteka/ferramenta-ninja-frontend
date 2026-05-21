@@ -10,7 +10,7 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
 
 	return (
 		<nav aria-label="breadcrumb" className="mb-4 text-sm text-muted-foreground">
-			<ol className="flex flex-wrap items-center gap-1 xl:justify-center">
+			<ol className="flex flex-wrap items-center gap-1">
 				{items.map((item, index) => {
 					const isLast = index === items.length - 1;
 					return (
@@ -34,7 +34,7 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
 							</li>
 							{!isLast && (
 								<li aria-hidden="true" className="px-1">
-									›
+									/
 								</li>
 							)}
 						</Fragment>

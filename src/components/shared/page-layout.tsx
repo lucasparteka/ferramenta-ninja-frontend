@@ -57,8 +57,10 @@ export function PageLayout({
 
 	return (
 		<>
-			<div className="mx-auto max-w-7xl flex flex-col my-3 xl:my-8 justify-center p-4">
+			<div className="w-full px-4 sm:px-6 lg:px-8 my-3 xl:my-8">
 				{tool && breadcrumbs.length > 0 && <Breadcrumb items={breadcrumbs} />}
+			</div>
+			<div className="mx-auto max-w-7xl flex flex-col my-3 xl:my-8 justify-center p-4">
 				<div className="flex flex-col xl:justify-center">
 					<h1 className="text-2xl xl:text-4xl xl:text-center font-semibold tracking-tight text-foreground">
 						{title}
@@ -72,7 +74,7 @@ export function PageLayout({
 			<div
 				className={[
 					maxWidth ? `mx-auto ${MAX_WIDTH_CLASSES[maxWidth]}` : "mx-auto",
-					"px-4 sm:px-6 lg:px-8",
+					"px-4 sm:px-6 lg:px-8 xl:min-h-[60dvh]",
 				].join(" ")}
 			>
 				{children}

@@ -19,11 +19,11 @@ export function PaneHeader({
 	return (
 		<div
 			className={cn(
-				"flex items-center justify-between border-b border-border bg-muted/40 px-3 py-2",
+				"flex items-center justify-between border-b border-border bg-muted/40 px-4 py-2 lg:min-h-12.5",
 				className,
 			)}
 		>
-			<span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+			<span className="inline-flex items-center gap-2 font-semibold text-xs tracking-wider">
 				{title}
 				{badge}
 			</span>

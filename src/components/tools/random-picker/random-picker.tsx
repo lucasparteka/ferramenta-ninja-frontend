@@ -1,7 +1,6 @@
 "use client";
 
 import {
-	Copy,
 	History,
 	Loader2,
 	Plus,
@@ -200,10 +199,6 @@ export function RandomPicker() {
 		setError("");
 	}
 
-	function handleCopy(text: string) {
-		navigator.clipboard.writeText(text).catch(() => {});
-	}
-
 	function setOpt<K extends keyof Options>(key: K, value: Options[K]) {
 		setOptions((prev) => ({ ...prev, [key]: value }));
 	}
@@ -282,7 +277,7 @@ export function RandomPicker() {
 			</div>
 			<div className="flex-1 overflow-y-auto">
 				{participants.length === 0 ? (
-					<div className="flex flex-col items-center justify-center gap-1 min-h-[120px]">
+					<div className="flex flex-col items-center justify-center gap-1 min-h-30">
 						<Users
 							className="h-5 w-5 text-muted-foreground"
 							strokeWidth={1.75}
@@ -471,7 +466,7 @@ export function RandomPicker() {
 			/>
 			<div className="flex-1 overflow-y-auto divide-y divide-border">
 				{history.length === 0 ? (
-					<div className="flex items-center justify-center min-h-[120px]">
+					<div className="flex items-center justify-center min-h-30">
 						<p className="text-xs text-muted-foreground">
 							Nenhum sorteio realizado
 						</p>
@@ -559,13 +554,13 @@ export function RandomPicker() {
 
 			{/* Panels */}
 			<div className="grid grid-cols-1 lg:grid-cols-[300px_1fr_280px] gap-3.5">
-				<div className="rounded-lg border border-border bg-card flex flex-col overflow-hidden min-h-96 lg:min-h-[500px]">
+				<div className="rounded-lg border border-border bg-card flex flex-col overflow-hidden min-h-96 lg:min-h-125">
 					{leftPanel}
 				</div>
-				<div className="rounded-lg border border-border bg-card flex flex-col overflow-hidden min-h-96 lg:min-h-[500px]">
+				<div className="rounded-lg border border-border bg-card flex flex-col overflow-hidden min-h-96 lg:min-h-125">
 					{centerPanel}
 				</div>
-				<div className="rounded-lg border border-border bg-card flex flex-col overflow-hidden min-h-96 lg:min-h-[500px]">
+				<div className="rounded-lg border border-border bg-card flex flex-col overflow-hidden min-h-96 lg:min-h-125">
 					{rightPanel}
 				</div>
 			</div>

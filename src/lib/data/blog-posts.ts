@@ -6,6 +6,7 @@ import { post as rescisao } from "@/content/blog/como-calcular-rescisao-trabalhi
 import { post as cdi } from "@/content/blog/o-que-e-cdi-como-calcular-rendimento";
 import { post as qrPix } from "@/content/blog/como-criar-qr-code-pix";
 import { post as fipe } from "@/content/blog/tabela-fipe-como-consultar";
+import { post as horaExtra } from "@/content/blog/como-calcular-hora-extra";
 
 export type BlogPost = {
 	slug: string;
@@ -20,6 +21,7 @@ export type BlogPost = {
 };
 
 export const blogPosts: BlogPost[] = [
+	horaExtra,
 	fipe,
 	qrPix,
 	cdi,

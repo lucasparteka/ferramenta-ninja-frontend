@@ -556,4 +556,309 @@ function TbV8() {
   );
 }
 
-Object.assign(window, { TbV1, TbV2, TbV3, TbV4, TbV5, TbV6, TbV7, TbV8 });
+// ============================================================
+// V9 — Tab navigation with animated underline indicator
+// ============================================================
+function TbV9() {
+  const tabs = [
+    { l:'Entrada', on:false },
+    { l:'Saída', on:true },
+    { l:'Diferenças', on:false },
+    { l:'Histórico', on:false },
+  ];
+  return (
+    <div className="tb">
+      <TbStyles />
+      <div style={{ padding:'0 20px', display:'flex', alignItems:'stretch', borderBottom:'1px solid var(--border)', background:'#fff', height:52 }}>
+        {/* Logo mark */}
+        <div style={{ display:'flex', alignItems:'center', paddingRight:16, marginRight:8, borderRight:'1px solid var(--border)' }}>
+          <div style={{ width:26, height:26, borderRadius:8, background:'var(--accent)', display:'flex', alignItems:'center', justifyContent:'center', color:'#fff' }}>
+            <Icons.Bolt size={12}/>
+          </div>
+        </div>
+        {/* Tabs with sliding indicator */}
+        {tabs.map(t => (
+          <button key={t.l} style={{
+            padding:'0 18px', height:'100%',
+            fontSize:13, fontWeight: t.on ? 600 : 500,
+            color: t.on ? 'var(--accent)' : 'var(--text-2)',
+            background:'transparent', border:'none',
+            borderBottom: t.on ? '2px solid var(--accent)' : '2px solid transparent',
+            marginBottom:-1, cursor:'pointer',
+          }}>{t.l}</button>
+        ))}
+        <div style={{ flex:1 }}/>
+        {/* Right: search + CTA */}
+        <div style={{ display:'flex', alignItems:'center', gap:8 }}>
+          <div style={{ display:'flex', alignItems:'center', gap:6, padding:'5px 10px', border:'1px solid var(--border)', borderRadius:8, background:'var(--surface)', width:190 }}>
+            <Icons.Search size={12} style={{ color:'var(--text-3)' }}/>
+            <input placeholder="Buscar…" style={{ border:'none', outline:'none', background:'transparent', flex:1, fontSize:12 }}/>
+          </div>
+          <button style={{ padding:'7px 16px', borderRadius:8, background:'var(--accent)', color:'#fff', border:'none', fontWeight:600, fontSize:12.5, display:'flex', alignItems:'center', gap:6 }}>
+            <Icons.Copy size={12}/> Compartilhar
+          </button>
+        </div>
+      </div>
+      <div className="stage">
+        <div className="titletag">Conceito 09 · Abas com indicador inferior</div>
+        <Preview />
+      </div>
+    </div>
+  );
+}
+
+// ============================================================
+// V10 — Breadcrumb + filter chips (two-row)
+// ============================================================
+function TbV10() {
+  const crumbs = ['Ferramentas', 'Texto', 'Comparar arquivos'];
+  return (
+    <div className="tb">
+      <TbStyles />
+      {/* Row 1: breadcrumb + actions */}
+      <div style={{ padding:'10px 20px', display:'flex', alignItems:'center', gap:6, borderBottom:'1px solid var(--border)', background:'#fff' }}>
+        {crumbs.map((c, i) => (
+          <div key={c} style={{ display:'flex', alignItems:'center', gap:6 }}>
+            {i > 0 && <span style={{ color:'var(--text-4)', fontSize:12 }}>/</span>}
+            <button style={{
+              padding:'4px 8px', borderRadius:6,
+              background: i === crumbs.length-1 ? 'var(--surface)' : 'transparent',
+              color: i === crumbs.length-1 ? 'var(--text)' : 'var(--text-3)',
+              fontWeight: i === crumbs.length-1 ? 600 : 400,
+              fontSize:13, border:'none',
+            }}>{c}</button>
+          </div>
+        ))}
+        <div style={{ flex:1 }}/>
+        <div className="group">
+          <button><Icons.Filter size={13}/> Filtrar</button>
+          <button className="on"><Icons.ArrowDown size={13}/> Ordem</button>
+          <button><Icons.Eye2 size={13}/></button>
+        </div>
+        <div className="div"/>
+        <button style={{ padding:'7px 16px', borderRadius:8, background:'var(--text)', color:'#fff', border:'none', fontWeight:600, fontSize:12.5, display:'flex', alignItems:'center', gap:6 }}>
+          <Icons.Download size={12}/> Exportar
+        </button>
+      </div>
+      {/* Row 2: active filter chips */}
+      <div style={{ padding:'8px 20px', display:'flex', alignItems:'center', gap:8, background:'var(--surface)', borderBottom:'1px solid var(--border)' }}>
+        <span style={{ fontSize:11, color:'var(--text-3)' }}>Filtros:</span>
+        {[{ l:'Tipo: JSON' }, { l:'Tamanho: >1 kb' }].map((chip) => (
+          <span key={chip.l} style={{
+            display:'inline-flex', alignItems:'center', gap:6,
+            padding:'4px 10px', borderRadius:999,
+            background:'var(--accent-soft)', color:'var(--accent)',
+            fontSize:11.5, fontWeight:500,
+          }}>
+            {chip.l} <Icons.Minus size={9}/>
+          </span>
+        ))}
+        <span style={{
+          display:'inline-flex', alignItems:'center', gap:6,
+          padding:'4px 10px', borderRadius:999,
+          border:'1px dashed var(--border)', color:'var(--text-3)',
+          fontSize:11.5, fontWeight:500,
+        }}>
+          <Icons.Plus size={9}/> Adicionar filtro
+        </span>
+        <div style={{ flex:1 }}/>
+        <span style={{ fontSize:11, color:'var(--text-4)' }}>3 resultados</span>
+      </div>
+      <div className="stage" style={{ paddingTop:10 }}>
+        <div className="titletag">Conceito 10 · Breadcrumb + chips de filtro ativos</div>
+        <Preview />
+      </div>
+    </div>
+  );
+}
+
+// ============================================================
+// V11 — Frosted glass (backdrop-filter)
+// ============================================================
+function TbV11() {
+  return (
+    <div className="tb" style={{ position:'relative', overflow:'hidden', background:'transparent' }}>
+      <TbStyles />
+      {/* Colourful background that shows through the blur */}
+      <div style={{
+        position:'absolute', inset:0,
+        background:'linear-gradient(135deg, oklch(0.94 0.05 260) 0%, oklch(0.90 0.06 180) 45%, oklch(0.96 0.04 60) 100%)',
+        zIndex:0,
+      }}/>
+      {/* Frosted toolbar */}
+      <div style={{
+        position:'relative', zIndex:1,
+        padding:'0 20px', height:56, display:'flex', alignItems:'center', gap:10,
+        background:'rgba(255,255,255,0.72)',
+        backdropFilter:'blur(20px) saturate(180%)',
+        WebkitBackdropFilter:'blur(20px) saturate(180%)',
+        borderBottom:'1px solid rgba(255,255,255,0.5)',
+        boxShadow:'0 1px 0 rgba(0,0,0,0.06)',
+      }}>
+        <div style={{ display:'flex', alignItems:'center', gap:8, marginRight:8 }}>
+          <div style={{ width:26, height:26, borderRadius:8, background:'var(--accent)', color:'#fff', display:'flex', alignItems:'center', justifyContent:'center' }}>
+            <Icons.Bolt size={12}/>
+          </div>
+          <span style={{ fontWeight:700, fontSize:14 }}>Workbench</span>
+        </div>
+        <div style={{ width:1, height:20, background:'rgba(0,0,0,0.1)' }}/>
+        <div className="group">
+          <button className="on"><Icons.Diff size={13}/> Diff</button>
+          <button><Icons.Json size={13}/> JSON</button>
+          <button><Icons.Eye2 size={13}/> Preview</button>
+        </div>
+        <div style={{ flex:1 }}/>
+        <div className="group">
+          <button><Icons.Settings size={14}/></button>
+          <button><Icons.History size={13}/></button>
+        </div>
+        <button style={{ padding:'7px 16px', borderRadius:8, background:'var(--accent)', color:'#fff', border:'none', fontWeight:600, fontSize:12.5, display:'flex', alignItems:'center', gap:6 }}>
+          <Icons.Check size={12}/> Salvar
+        </button>
+      </div>
+      {/* Semi-transparent content */}
+      <div className="stage" style={{ position:'relative', zIndex:1, background:'rgba(255,255,255,0.45)' }}>
+        <div className="titletag">Conceito 11 · Vidro fosco (backdrop-filter blur)</div>
+        <Preview />
+      </div>
+    </div>
+  );
+}
+
+// ============================================================
+// V12 — Wizard stepper (multi-step progress toolbar)
+// ============================================================
+function TbV12() {
+  const steps = [
+    { n:1, l:'Colar texto', done:true },
+    { n:2, l:'Configurar', active:true },
+    { n:3, l:'Resultado', done:false },
+  ];
+  return (
+    <div className="tb">
+      <TbStyles />
+      <div style={{ padding:'14px 24px', display:'flex', alignItems:'center', borderBottom:'1px solid var(--border)', background:'#fff' }}>
+        <button style={{ display:'flex', alignItems:'center', gap:6, padding:'7px 12px', borderRadius:8, border:'1px solid var(--border)', color:'var(--text-2)', fontSize:12.5, fontWeight:500 }}>
+          <Icons.Chevron size={12} style={{ transform:'rotate(180deg)' }}/> Voltar
+        </button>
+        {/* Step indicators */}
+        <div style={{ display:'flex', alignItems:'center', gap:0, flex:1, justifyContent:'center' }}>
+          {steps.map((s, i) => (
+            <div key={s.n} style={{ display:'flex', alignItems:'center' }}>
+              {i > 0 && (
+                <div style={{ width:56, height:2, background: steps[i-1].done ? 'var(--accent)' : 'var(--border)' }}/>
+              )}
+              <div style={{ display:'flex', alignItems:'center', gap:8 }}>
+                <div style={{
+                  width:28, height:28, borderRadius:'50%',
+                  background: s.done || s.active ? 'var(--accent)' : 'var(--surface)',
+                  color: s.done || s.active ? '#fff' : 'var(--text-3)',
+                  border:`2px solid ${s.done || s.active ? 'var(--accent)' : 'var(--border)'}`,
+                  display:'flex', alignItems:'center', justifyContent:'center',
+                  fontSize:12, fontWeight:700,
+                }}>
+                  {s.done ? <Icons.Check size={12}/> : s.n}
+                </div>
+                <span style={{ fontSize:13, fontWeight: s.active ? 600 : 500, color: s.active ? 'var(--text)' : s.done ? 'var(--accent)' : 'var(--text-3)' }}>{s.l}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <button style={{ padding:'7px 18px', borderRadius:8, background:'var(--accent)', color:'#fff', border:'none', fontWeight:600, fontSize:12.5, display:'flex', alignItems:'center', gap:6 }}>
+          Próximo <Icons.Chevron size={12}/>
+        </button>
+      </div>
+      <div className="stage">
+        <div className="titletag">Conceito 12 · Stepper de etapas com progress visual</div>
+        <Preview />
+      </div>
+    </div>
+  );
+}
+
+// ============================================================
+// V13 — Command bar (Raycast-style, search as primary control)
+// ============================================================
+function TbV13() {
+  const recent = ['Formatar JSON', 'Comparar diff', 'Gerar senha', 'Calcular dias úteis'];
+  return (
+    <div className="tb" style={{ background:'var(--surface)' }}>
+      <TbStyles />
+      <div style={{ padding:'14px 24px 12px', display:'flex', flexDirection:'column', gap:10, borderBottom:'1px solid var(--border)' }}>
+        {/* Command search */}
+        <div style={{ display:'flex', alignItems:'center', gap:10, padding:'10px 16px', background:'#fff', border:'1.5px solid var(--accent)', borderRadius:10, boxShadow:'0 0 0 3px var(--accent-soft)' }}>
+          <Icons.Search size={15} style={{ color:'var(--accent)', flexShrink:0 }}/>
+          <span style={{ fontSize:13.5, color:'var(--text)', flex:1 }}>Formatar e validar JSON</span>
+          <div style={{ display:'flex', alignItems:'center', gap:6 }}>
+            <span style={{ padding:'3px 8px', borderRadius:5, background:'var(--surface)', border:'1px solid var(--border)', color:'var(--text-3)', fontSize:11 }}>⌘K</span>
+            <span style={{ padding:'3px 8px', borderRadius:5, background:'var(--surface)', border:'1px solid var(--border)', color:'var(--text-3)', fontSize:11 }}>esc</span>
+          </div>
+        </div>
+        {/* Recent chips */}
+        <div style={{ display:'flex', alignItems:'center', gap:8 }}>
+          <span style={{ fontSize:11, color:'var(--text-4)', whiteSpace:'nowrap' }}>Recentes:</span>
+          {recent.map(r => (
+            <button key={r} style={{
+              padding:'4px 12px', borderRadius:999, border:'1px solid var(--border)',
+              background:'#fff', color:'var(--text-2)', fontSize:11.5, fontWeight:500,
+              display:'flex', alignItems:'center', gap:5,
+            }}>
+              <Icons.History size={10}/> {r}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="stage" style={{ background:'transparent' }}>
+        <div className="titletag">Conceito 13 · Barra de comando estilo Raycast</div>
+        <Preview />
+      </div>
+    </div>
+  );
+}
+
+// ============================================================
+// V14 — Bottom status bar (VS Code style)
+// ============================================================
+function TbV14() {
+  return (
+    <div className="tb" style={{ background:'#fff' }}>
+      <TbStyles />
+      {/* Content fills the top */}
+      <div className="stage" style={{ paddingBottom:4 }}>
+        <div className="titletag">Conceito 14 · Barra de status inferior (estilo VS Code)</div>
+        <Preview />
+      </div>
+      {/* Status bar pinned at bottom */}
+      <div style={{
+        padding:'0 14px', height:26, display:'flex', alignItems:'center', gap:0,
+        background:'var(--accent)', color:'#fff', fontSize:11.5, flexShrink:0,
+      }}>
+        {/* Mode badge */}
+        <div style={{ display:'flex', alignItems:'center', gap:6, paddingRight:12, marginRight:4, borderRight:'1px solid rgba(255,255,255,0.25)' }}>
+          <Icons.Bolt size={11}/>
+          <span style={{ fontWeight:600 }}>JSON</span>
+        </div>
+        {/* Doc stats */}
+        <div style={{ display:'flex', alignItems:'center', gap:14, padding:'0 10px', flex:1 }}>
+          <span style={{ display:'flex', alignItems:'center', gap:4 }}><Icons.Check size={11}/>Válido</span>
+          <span>11 chaves</span>
+          <span>4 profundidade</span>
+          <span>218 bytes</span>
+        </div>
+        {/* Right: cursor + shortcuts */}
+        <div style={{ display:'flex', alignItems:'center', gap:14, paddingLeft:10, borderLeft:'1px solid rgba(255,255,255,0.25)' }}>
+          <span>UTF-8</span>
+          <span>Ln 12, Col 4</span>
+          <span style={{ display:'flex', alignItems:'center', gap:4 }}>
+            <span style={{ padding:'1px 5px', borderRadius:3, background:'rgba(255,255,255,0.2)', fontSize:10.5 }}>⌘F</span>Buscar
+          </span>
+          <span style={{ display:'flex', alignItems:'center', gap:4 }}>
+            <span style={{ padding:'1px 5px', borderRadius:3, background:'rgba(255,255,255,0.2)', fontSize:10.5 }}>⌘⏎</span>Formatar
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+Object.assign(window, { TbV1, TbV2, TbV3, TbV4, TbV5, TbV6, TbV7, TbV8, TbV9, TbV10, TbV11, TbV12, TbV13, TbV14 });

@@ -199,7 +199,7 @@ function SeoContent() {
 export default function ComparadorDeTextosPage() {
 	return (
 		<PageLayout
-			maxWidth="1920"
+			maxWidth="1800"
 			toolHref="/ferramentas/comparar-textos"
 			title="Comparador de Textos Online"
 			description="Cole dois textos, clique em comparar e visualize as diferenças com destaque por cores. Adições em verde, remoções em vermelho."

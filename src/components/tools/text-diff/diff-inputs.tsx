@@ -59,24 +59,21 @@ export function DiffInputs({
 	onSwap,
 }: DiffInputsProps) {
 	return (
-		<div className="relative grid grid-cols-1 md:grid-cols-2">
-			<div className="flex flex-col border-b md:border-b-0 md:border-r border-border">
-				<div className="flex items-center justify-between border-b border-border bg-muted/40 px-3 py-2">
-					<span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-						Texto original
+		<div className="relative grid grid-cols-1 overflow-hidden rounded-[10px] border border-border bg-card shadow-[0_10px_30px_-16px_rgba(15,15,18,0.16)] md:grid-cols-2">
+			{/* Original pane */}
+			<div className="flex flex-col border-b border-border md:border-b-0 md:border-r">
+				<div className="flex items-center gap-2 border-b border-border bg-muted/40 px-3 py-2">
+					<span className="h-2 w-2 shrink-0 rounded-full bg-destructive/70" />
+					<span className="text-xs font-semibold text-foreground">
+						Original
 					</span>
+					{leftText.length > 0 && (
+						<span className="text-xs text-muted-foreground">
+							· {leftText.length} chars
+						</span>
+					)}
+					<div className="flex-1" />
 					<FileUploadButton onLoad={onLeftChange} />
-				</div>
-
-				<textarea
-					value={leftText}
-					onChange={(e) => onLeftChange(e.target.value)}
-					placeholder="Cole o texto original aqui..."
-					className="flex-1 min-h-[280px] resize-none bg-transparent p-3 font-mono text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
-					spellCheck={false}
-				/>
-
-				<div className="flex items-center justify-end gap-1 border-t border-border px-3 py-2">
 					<CopyButton
 						text={leftText}
 						disabled={!leftText}
@@ -94,25 +91,30 @@ export function DiffInputs({
 						<Trash2 className="h-3.5 w-3.5" />
 					</Button>
 				</div>
-			</div>
-
-			<div className="flex flex-col">
-				<div className="flex items-center justify-between border-b border-border bg-muted/40 px-3 py-2">
-					<span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-						Texto modificado
-					</span>
-					<FileUploadButton onLoad={onRightChange} />
-				</div>
 
 				<textarea
-					value={rightText}
-					onChange={(e) => onRightChange(e.target.value)}
-					placeholder="Cole o texto modificado aqui..."
-					className="flex-1 min-h-[280px] resize-none bg-transparent p-3 font-mono text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+					value={leftText}
+					onChange={(e) => onLeftChange(e.target.value)}
+					placeholder="Cole o texto original aqui..."
+					className="min-h-[200px] flex-1 resize-none bg-transparent p-3 font-mono text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
 					spellCheck={false}
 				/>
+			</div>
 
-				<div className="flex items-center justify-end gap-1 border-t border-border px-3 py-2">
+			{/* Modified pane */}
+			<div className="flex flex-col">
+				<div className="flex items-center gap-2 border-b border-border bg-muted/40 px-3 py-2">
+					<span className="h-2 w-2 shrink-0 rounded-full bg-success/80" />
+					<span className="text-xs font-semibold text-foreground">
+						Modificado
+					</span>
+					{rightText.length > 0 && (
+						<span className="text-xs text-muted-foreground">
+							· {rightText.length} chars
+						</span>
+					)}
+					<div className="flex-1" />
+					<FileUploadButton onLoad={onRightChange} />
 					<CopyButton
 						text={rightText}
 						disabled={!rightText}
@@ -130,13 +132,22 @@ export function DiffInputs({
 						<Trash2 className="h-3.5 w-3.5" />
 					</Button>
 				</div>
+
+				<textarea
+					value={rightText}
+					onChange={(e) => onRightChange(e.target.value)}
+					placeholder="Cole o texto modificado aqui..."
+					className="min-h-[200px] flex-1 resize-none bg-transparent p-3 font-mono text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+					spellCheck={false}
+				/>
 			</div>
 
-			<div className="hidden md:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
+			{/* Swap button — floating center, desktop only */}
+			<div className="absolute left-1/2 top-1/2 z-10 hidden -translate-x-1/2 -translate-y-1/2 md:flex">
 				<button
 					type="button"
 					onClick={onSwap}
-					className="rounded-full border border-border bg-card p-1.5 text-muted-foreground transition-colors shadow-sm hover:text-foreground hover:bg-muted"
+					className="rounded-full border border-border bg-card p-1.5 text-muted-foreground shadow-sm transition-colors hover:bg-muted hover:text-foreground"
 					aria-label="Inverter textos"
 				>
 					<ArrowLeftRight className="h-3.5 w-3.5" />

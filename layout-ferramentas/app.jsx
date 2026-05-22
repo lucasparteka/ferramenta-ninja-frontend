@@ -65,6 +65,36 @@ function App() {
         <DCArtboard id="wh-3" label="V3 · Equação calculadora" width={W} height={H}>{wrap(WhV3)}</DCArtboard>
         <DCArtboard id="wh-4" label="V4 · Cards por dia da semana" width={W} height={H}>{wrap(WhV4)}</DCArtboard>
       </DCSection>
+
+      <DCSection id="barcode" title="Gerador de código de barras" subtitle="4 organizações considerando EAN-13, Code128, QR, Code39, ITF, UPC-A, Data Matrix e PDF417">
+        <DCArtboard id="bc-1" label="V1 · Hero + grade de formatos"           width={W} height={H}>{wrap(BcV1)}</DCArtboard>
+        <DCArtboard id="bc-2" label="V2 · Lista de formatos + preview central" width={W} height={H}>{wrap(BcV2)}</DCArtboard>
+        <DCArtboard id="bc-3" label="V3 · Galeria: mesmo dado em 8 formatos"   width={W} height={H}>{wrap(BcV3)}</DCArtboard>
+        <DCArtboard id="bc-4" label="V4 · Geração em lote · tabela + etiquetas" width={W} height={H}>{wrap(BcV4)}</DCArtboard>
+      </DCSection>
+
+      <DCSection id="timestamp" title="Conversor de timestamp" subtitle="4 organizações para conversão Unix ↔ data humana">
+        <DCArtboard id="ts-1" label="V1 · Input + grade de formatos"           width={W} height={H}>{wrap(TsV1)}</DCArtboard>
+        <DCArtboard id="ts-2" label="V2 · Bidirecional Unix ↔ Data"            width={W} height={H}>{wrap(TsV2)}</DCArtboard>
+        <DCArtboard id="ts-3" label="V3 · Grade de fusos horários"             width={W} height={H}>{wrap(TsV3)}</DCArtboard>
+        <DCArtboard id="ts-4" label="V4 · Relógio ao vivo + presets + histórico" width={W} height={H}>{wrap(TsV4)}</DCArtboard>
+      </DCSection>
+
+      <DCSection id="jwt" title="Decodificador JWT" subtitle="4 organizações para inspeção de JSON Web Tokens">
+        <DCArtboard id="jwt-1" label="V1 · Três colunas: header · payload · signature" width={W} height={H}>{wrap(JwtV1)}</DCArtboard>
+        <DCArtboard id="jwt-2" label="V2 · Token + seções decodificadas"        width={W} height={H}>{wrap(JwtV2)}</DCArtboard>
+        <DCArtboard id="jwt-3" label="V3 · Inspetor de claims + validações"     width={W} height={H}>{wrap(JwtV3)}</DCArtboard>
+        <DCArtboard id="jwt-4" label="V4 · Comparar dois tokens (diff)"         width={W} height={H}>{wrap(JwtV4)}</DCArtboard>
+      </DCSection>
+
+      <DCSection id="toolbars" title="Toolbars" subtitle="6 padrões de organização para toolbars de ferramentas">
+        <DCArtboard id="tb-9"  label="V9 · Abas com indicador inferior"        width={W} height={360}>{wrap(TbV9)}</DCArtboard>
+        <DCArtboard id="tb-10" label="V10 · Breadcrumb + chips de filtro"       width={W} height={360}>{wrap(TbV10)}</DCArtboard>
+        <DCArtboard id="tb-11" label="V11 · Vidro fosco (backdrop-filter)"      width={W} height={360}>{wrap(TbV11)}</DCArtboard>
+        <DCArtboard id="tb-12" label="V12 · Stepper de etapas com progress"     width={W} height={360}>{wrap(TbV12)}</DCArtboard>
+        <DCArtboard id="tb-13" label="V13 · Barra de comando estilo Raycast"    width={W} height={360}>{wrap(TbV13)}</DCArtboard>
+        <DCArtboard id="tb-14" label="V14 · Barra de status inferior"           width={W} height={360}>{wrap(TbV14)}</DCArtboard>
+      </DCSection>
     </DesignCanvas>
   );
 }

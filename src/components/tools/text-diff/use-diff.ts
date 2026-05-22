@@ -7,7 +7,7 @@ type DiffOptions = {
 	ignoreCase: boolean;
 	ignoreWhitespace: boolean;
 	showOnlyDifferences: boolean;
-	wordLevelDiff: boolean;
+	granularity: "char" | "word" | "line";
 };
 
 type DiffTuple = [-1 | 0 | 1, string];
@@ -18,7 +18,7 @@ const defaultOptions: DiffOptions = {
 	ignoreCase: false,
 	ignoreWhitespace: false,
 	showOnlyDifferences: false,
-	wordLevelDiff: false,
+	granularity: "char",
 };
 
 function normalizeText(text: string, options: DiffOptions): string {
@@ -44,6 +44,15 @@ function computeWordDiff(left: string, right: string): DiffTuple[] {
 function computeCharDiff(left: string, right: string): DiffTuple[] {
 	const dmp = new DiffMatchPatch();
 	const diff = dmp.diff_main(left, right);
+	dmp.diff_cleanupSemantic(diff);
+	return diff as DiffTuple[];
+}
+
+function computeLineDiff(left: string, right: string): DiffTuple[] {
+	const dmp = new DiffMatchPatch();
+	const { chars1, chars2, lineArray } = dmp.diff_linesToChars_(left, right);
+	const diff = dmp.diff_main(chars1, chars2, false);
+	dmp.diff_charsToLines_(diff, lineArray);
 	dmp.diff_cleanupSemantic(diff);
 	return diff as DiffTuple[];
 }
@@ -79,9 +88,12 @@ export function useDiff() {
 		const normalizedLeft = normalizeText(leftText, options);
 		const normalizedRight = normalizeText(rightText, options);
 
-		const result = options.wordLevelDiff
-			? computeWordDiff(normalizedLeft, normalizedRight)
-			: computeCharDiff(normalizedLeft, normalizedRight);
+		const result =
+			options.granularity === "word"
+				? computeWordDiff(normalizedLeft, normalizedRight)
+				: options.granularity === "line"
+					? computeLineDiff(normalizedLeft, normalizedRight)
+					: computeCharDiff(normalizedLeft, normalizedRight);
 
 		setDiffResult(result);
 		setHasCompared(true);
@@ -90,6 +102,11 @@ export function useDiff() {
 	const clearAll = useCallback(() => {
 		setLeftText("");
 		setRightText("");
+		setDiffResult([]);
+		setHasCompared(false);
+	}, []);
+
+	const resetComparison = useCallback(() => {
 		setDiffResult([]);
 		setHasCompared(false);
 	}, []);
@@ -112,6 +129,7 @@ export function useDiff() {
 		setOptions,
 		computeDiff,
 		clearAll,
+		resetComparison,
 		swapTexts,
 	};
 }

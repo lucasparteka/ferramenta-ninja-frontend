@@ -110,6 +110,20 @@ export type HolidayInfo = {
 	type: "fixo" | "movel" | "facultativo";
 };
 
+export type BusinessDaysOptions = {
+	includeOptional?: boolean;
+	considerSaturdays?: boolean;
+};
+
+function normalizeOptions(
+	optionsOrLegacy?: boolean | BusinessDaysOptions,
+): BusinessDaysOptions {
+	if (typeof optionsOrLegacy === "boolean") {
+		return { includeOptional: optionsOrLegacy };
+	}
+	return optionsOrLegacy ?? {};
+}
+
 export function getAllHolidaysForYear(
 	year: number,
 	includeOptional: boolean,
@@ -148,8 +162,11 @@ export function getAllHolidaysForYear(
 	return holidays.sort((a, b) => a.date.localeCompare(b.date));
 }
 
-function isWeekend(date: Date): boolean {
+function isWeekend(date: Date, considerSaturdays = false): boolean {
 	const day = date.getDay();
+	if (considerSaturdays) {
+		return day === 0; // only Sunday
+	}
 	return day === 0 || day === 6;
 }
 
@@ -187,10 +204,11 @@ export type BusinessDaysResult = {
 export function calculateBusinessDays(
 	startStr: string,
 	endStr: string,
-	includeOptional: boolean,
+	optionsOrLegacy?: boolean | BusinessDaysOptions,
 ): BusinessDaysResult {
 	const start = parseDateInput(startStr);
 	const end = parseDateInput(endStr);
+	const options = normalizeOptions(optionsOrLegacy);
 
 	if (!start || !end || start > end) {
 		return {
@@ -211,7 +229,10 @@ export function calculateBusinessDays(
 
 	const holidayMap = new Map<string, HolidayInfo>();
 	for (const year of years) {
-		const holidays = getAllHolidaysForYear(year, includeOptional);
+		const holidays = getAllHolidaysForYear(
+			year,
+			options.includeOptional ?? false,
+		);
 		for (const h of holidays) {
 			if (!holidayMap.has(h.date)) {
 				holidayMap.set(h.date, h);
@@ -230,7 +251,7 @@ export function calculateBusinessDays(
 	while (current <= end) {
 		totalDays++;
 		const dateStr = toDateInputString(current);
-		const weekend = isWeekend(current);
+		const weekend = isWeekend(current, options.considerSaturdays);
 		const holiday = holidayMap.get(dateStr);
 
 		if (weekend) {
@@ -264,10 +285,11 @@ export function calculateBusinessDays(
 export function addBusinessDays(
 	startStr: string,
 	businessDaysToAdd: number,
-	includeOptional: boolean,
+	optionsOrLegacy?: boolean | BusinessDaysOptions,
 ): { date: string; businessDaysUsed: number; totalDaysElapsed: number } | null {
 	const start = parseDateInput(startStr);
 	if (!start || businessDaysToAdd < 0) return null;
+	const options = normalizeOptions(optionsOrLegacy);
 
 	const years = new Set<number>();
 	for (let y = start.getFullYear(); y <= start.getFullYear() + 2; y++) {
@@ -276,7 +298,10 @@ export function addBusinessDays(
 
 	const holidayMap = new Map<string, HolidayInfo>();
 	for (const year of years) {
-		const holidays = getAllHolidaysForYear(year, includeOptional);
+		const holidays = getAllHolidaysForYear(
+			year,
+			options.includeOptional ?? false,
+		);
 		for (const h of holidays) {
 			if (!holidayMap.has(h.date)) {
 				holidayMap.set(h.date, h);
@@ -300,7 +325,10 @@ export function addBusinessDays(
 		current.setDate(current.getDate() + 1);
 		totalDaysElapsed++;
 		const dateStr = toDateInputString(current);
-		if (!isWeekend(current) && !holidayMap.has(dateStr)) {
+		if (
+			!isWeekend(current, options.considerSaturdays) &&
+			!holidayMap.has(dateStr)
+		) {
 			businessDaysCounted++;
 		}
 	}

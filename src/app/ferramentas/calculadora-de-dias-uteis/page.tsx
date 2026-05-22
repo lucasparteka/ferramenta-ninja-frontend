@@ -164,7 +164,7 @@ function SeoContent() {
 export default function CalculadoraDiasUteisPage() {
 	return (
 		<PageLayout
-			maxWidth="1280"
+			maxWidth="1400"
 			compact
 			toolHref="/ferramentas/calculadora-de-dias-uteis"
 			title="Calculadora de Dias Úteis"

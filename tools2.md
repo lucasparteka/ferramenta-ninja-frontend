@@ -227,3 +227,5 @@ Todas as 20 ferramentas são 100% frontend-only:
   - `zxcvbn` — password strength
   - `exifr` — EXIF viewer
   - `svgo` — SVG optimizer
+
+html to image

@@ -3,9 +3,7 @@
 import { Trash2 } from "lucide-react";
 import { useState } from "react";
 import { CopyButton } from "@/components/shared/copy-button";
-import { LayoutC } from "@/components/shared/layout-c";
 import { PaneHeader } from "@/components/shared/pane-header";
-import { StatusBar } from "@/components/shared/status-bar";
 import { Button } from "@/components/ui/button";
 import {
 	capitalize,
@@ -15,6 +13,7 @@ import {
 	toLowercase,
 	toUppercase,
 } from "@/lib/text/transformations";
+import { cn } from "@/lib/utils";
 
 type TransformKey =
 	| "uppercase"
@@ -59,26 +58,74 @@ export function TextConverter() {
 
 	const inputLen = input.length;
 	const outputLen = output.length;
+	const hasContent = !!(input || output);
 
 	return (
-		<LayoutC
-			toolbar={
-				<div className="flex flex-wrap gap-1">
-					{transformations.map((t) => (
-						<button
-							key={t.key}
-							type="button"
-							onClick={() => handleTransform(t.key)}
-							disabled={!input.trim()}
-							className="rounded px-2 py-0.5 text-[11px] bg-foreground/10 text-foreground hover:bg-foreground/20 transition-colors disabled:opacity-40 disabled:pointer-events-none"
-						>
-							{t.label}
-						</button>
-					))}
-				</div>
-			}
-			left={
-				<>
+		<div className="mx-auto flex w-full max-w-[1536px] flex-col gap-3.5">
+			{/* [1] Toolbar / Opções */}
+			<div className="flex flex-wrap items-center gap-2 rounded-[10px] border border-border bg-card px-3 py-2.5">
+				<span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+					Transformar
+				</span>
+
+				{transformations.map((t) => (
+					<Button
+						key={t.key}
+						variant="outline"
+						size="sm"
+						onClick={() => handleTransform(t.key)}
+						disabled={!input.trim()}
+					>
+						{t.label}
+					</Button>
+				))}
+
+				<div className="flex-1" />
+
+				<span
+					className={cn(
+						"inline-flex items-center gap-1.5 rounded-full px-2 py-0.75 text-[11.5px] font-medium",
+						output
+							? "bg-success/10 text-success"
+							: "bg-muted text-muted-foreground",
+					)}
+				>
+					<span
+						className={cn(
+							"h-1.5 w-1.5 rounded-full",
+							output ? "bg-success" : "bg-muted-foreground/40",
+						)}
+					/>
+					{output ? "Transformado" : "Aguardando"}
+				</span>
+
+				<span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2 py-0.75 text-[11.5px] font-mono font-medium text-muted-foreground tabular-nums">
+					{inputLen} chars
+				</span>
+
+				{output && (
+					<span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2 py-0.75 text-[11.5px] font-mono font-medium text-muted-foreground tabular-nums">
+						{outputLen} chars
+					</span>
+				)}
+
+				<div className="mx-1.5 h-4.5 w-px self-center bg-border" />
+
+				<Button
+					variant="ghost"
+					size="icon-sm"
+					onClick={handleClear}
+					disabled={!hasContent}
+					aria-label="Limpar tudo"
+				>
+					<Trash2 className="h-3.5 w-3.5" />
+				</Button>
+			</div>
+
+			{/* [2] Split panes */}
+			<div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+				{/* Entrada */}
+				<div className="flex flex-col overflow-hidden rounded-[10px] border border-border bg-card">
 					<PaneHeader
 						title="Entrada"
 						actions={
@@ -86,7 +133,7 @@ export function TextConverter() {
 								variant="ghost"
 								size="icon-sm"
 								aria-label="Limpar"
-								onClick={handleClear}
+								onClick={() => setInput("")}
 								disabled={!input}
 							>
 								<Trash2 className="h-3.5 w-3.5" />
@@ -97,13 +144,13 @@ export function TextConverter() {
 						value={input}
 						onChange={(e) => setInput(e.target.value)}
 						placeholder="Cole ou digite o texto que deseja converter..."
-						className="flex-1 min-h-70 resize-none bg-transparent p-3 font-mono text-sm"
+						className="min-h-70 flex-1 resize-none bg-transparent p-3 font-mono text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
 						spellCheck={false}
 					/>
-				</>
-			}
-			right={
-				<>
+				</div>
+
+				{/* Resultado */}
+				<div className="flex flex-col overflow-hidden rounded-[10px] border border-border bg-card">
 					<PaneHeader
 						title="Resultado"
 						actions={
@@ -116,9 +163,9 @@ export function TextConverter() {
 							/>
 						}
 					/>
-					<div className="flex-1 min-h-70 bg-muted/20 p-3 cursor-default select-all">
+					<div className="min-h-70 flex-1 bg-muted/20 p-3 cursor-default select-all">
 						{output ? (
-							<pre className="font-mono text-sm whitespace-pre-wrap break-all">
+							<pre className="font-mono text-sm whitespace-pre-wrap break-all text-foreground">
 								{output}
 							</pre>
 						) : (
@@ -127,22 +174,8 @@ export function TextConverter() {
 							</p>
 						)}
 					</div>
-				</>
-			}
-			footer={
-				<StatusBar
-					items={[
-						{
-							label: "",
-							value: output ? "Transformado" : "Aguardando",
-							mono: false,
-							variant: output ? "success" : "default",
-						},
-						{ label: "Entrada", value: `${inputLen} chars`, mono: true },
-						{ label: "Saída", value: `${outputLen} chars`, mono: true },
-					]}
-				/>
-			}
-		/>
+				</div>
+			</div>
+		</div>
 	);
 }

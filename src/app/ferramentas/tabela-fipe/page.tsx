@@ -99,7 +99,7 @@ function SeoContent() {
 export default function TabelaFipePage() {
 	return (
 		<PageLayout
-			maxWidth="1280"
+			maxWidth="1400"
 			toolHref="/ferramentas/tabela-fipe"
 			title="Tabela FIPE Online"
 			description="Consulte o preço médio de carros, motos e caminhões pela tabela oficial."

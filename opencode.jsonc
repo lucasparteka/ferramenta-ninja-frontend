@@ -54,10 +54,6 @@
 			}
 		}
 	},
-	"compaction": {
-		"auto": true,
-		"prune": true
-	},
 	"snapshot": true,
 	"autoupdate": true,
 	"lsp": {

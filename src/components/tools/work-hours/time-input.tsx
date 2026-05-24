@@ -103,10 +103,10 @@ export const TimeInput = forwardRef<TimeInputHandle, TimeInputProps>(
 				</label>
 				<div
 					data-accent={accent ? true : undefined}
-					className="flex w-[110px] items-center gap-1.5 rounded-lg border border-input bg-card px-2.5 py-2 text-foreground transition-colors has-focus-visible:border-ring has-focus-visible:ring-2 has-focus-visible:ring-ring/30"
+					className="flex  items-center gap-1.5 rounded-lg border border-input bg-card px-2.5 py-2 text-foreground transition-colors has-focus-visible:border-ring has-focus-visible:ring-2 has-focus-visible:ring-ring/30"
 				>
 					<Clock className="size-3.5 shrink-0 text-muted-foreground/60" />
-					<div className="flex flex-1 items-baseline gap-0.5">
+					<div className="flex flex-1 items-center gap-0.5">
 						<input
 							ref={hhRef}
 							id={`${uid}-hh`}
@@ -116,7 +116,7 @@ export const TimeInput = forwardRef<TimeInputHandle, TimeInputProps>(
 							value={hh}
 							onChange={handleHhChange}
 							onKeyDown={handleHhKeyDown}
-							className="bg-transparent text-center font-mono text-base font-semibold text-foreground outline-none [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+							className="w-10 shrink-0 bg-transparent text-center font-mono text-base font-semibold text-foreground outline-none [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
 							placeholder="00"
 							autoComplete="off"
 						/>
@@ -132,7 +132,7 @@ export const TimeInput = forwardRef<TimeInputHandle, TimeInputProps>(
 							value={mm}
 							onChange={handleMmChange}
 							onKeyDown={handleMmKeyDown}
-							className="bg-transparent text-center font-mono text-base font-semibold text-foreground outline-none [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+							className="w-10 shrink-0 bg-transparent text-center font-mono text-base font-semibold text-foreground outline-none [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
 							placeholder="00"
 							autoComplete="off"
 						/>

@@ -4,6 +4,8 @@ export type JWTValid = {
 	payload: Record<string, unknown>;
 	signature: string;
 	algorithm: string;
+	kid: string | null;
+	claimCount: number;
 	isExpired: boolean;
 	expiresAt: Date | null;
 	issuedAt: Date | null;
@@ -51,6 +53,8 @@ export function decodeJWT(token: string): JWTResult {
 			payload,
 			signature: parts[2],
 			algorithm: typeof header.alg === "string" ? header.alg : "unknown",
+			kid: typeof header.kid === "string" ? header.kid : null,
+			claimCount: Object.keys(payload).length,
 			isExpired: exp !== null && exp < Date.now() / 1000,
 			expiresAt: exp !== null ? new Date(exp * 1000) : null,
 			issuedAt: iat !== null ? new Date(iat * 1000) : null,

@@ -87,6 +87,36 @@ function App() {
         <DCArtboard id="jwt-4" label="V4 · Comparar dois tokens (diff)"         width={W} height={H}>{wrap(JwtV4)}</DCArtboard>
       </DCSection>
 
+      <DCSection id="resume" title="Criador de currículo" subtitle="3 organizações para a ferramenta de construção de currículo">
+        <DCArtboard id="resume-1" label="V1 · Split clássico (form + A4 preview)"   width={W} height={H}>{wrap(ResumeV1)}</DCArtboard>
+        <DCArtboard id="resume-2" label="V2 · WYSIWYG inline + rail de modelos"      width={W} height={H}>{wrap(ResumeV2)}</DCArtboard>
+        <DCArtboard id="resume-3" label="V3 · Bento de blocos + dock de pré-visualização" width={W} height={H}>{wrap(ResumeV3)}</DCArtboard>
+      </DCSection>
+
+      <DCSection id="cardapio" title="Criador de cardápio para imprimir" subtitle="3 organizações para o editor de cardápio configurável">
+        <DCArtboard id="cardapio-1" label="V1 · Editor estruturado + preview A4"        width={W} height={H}>{wrap(CardapioV1)}</DCArtboard>
+        <DCArtboard id="cardapio-2" label="V2 · WYSIWYG inline no A4 + painel de estilo" width={W} height={H}>{wrap(CardapioV2)}</DCArtboard>
+        <DCArtboard id="cardapio-3" label="V3 · Biblioteca de blocos + drop zones"        width={W} height={H}>{wrap(CardapioV3)}</DCArtboard>
+      </DCSection>
+
+      <DCSection id="signature" title="Assinatura de email" subtitle="3 organizações para o criador de assinatura (HTML / PNG)">
+        <DCArtboard id="signature-1" label="V1 · Editor lateral + preview Gmail"           width={W} height={H}>{wrap(SignatureV1)}</DCArtboard>
+        <DCArtboard id="signature-2" label="V2 · WYSIWYG inline + rail de modelos"          width={W} height={H}>{wrap(SignatureV2)}</DCArtboard>
+        <DCArtboard id="signature-3" label="V3 · Wizard + previews multi-cliente"           width={W} height={H}>{wrap(SignatureV3)}</DCArtboard>
+      </DCSection>
+
+      <DCSection id="placa" title="Gerador de placa de carro" subtitle="3 organizações cobrindo modelo antigo e Mercosul">
+        <DCArtboard id="placa-1" label="V1 · Placa única grande + formulário" width={W} height={H}>{wrap(PlacaV1)}</DCArtboard>
+        <DCArtboard id="placa-2" label="V2 · Antigo vs Mercosul lado-a-lado"   width={W} height={H}>{wrap(PlacaV2)}</DCArtboard>
+        <DCArtboard id="placa-3" label="V3 · Galeria e geração em lote"        width={W} height={H}>{wrap(PlacaV3)}</DCArtboard>
+      </DCSection>
+
+      <DCSection id="dice" title="Girar dado online" subtitle="3 organizações: D6 clássico, multi-dado RPG e bench com histórico">
+        <DCArtboard id="dice-1" label="V1 · D6 clássico com cubo 3D"            width={W} height={H}>{wrap(DiceV1)}</DCArtboard>
+        <DCArtboard id="dice-2" label="V2 · Multi-dado RPG com modificador"     width={W} height={H}>{wrap(DiceV2)}</DCArtboard>
+        <DCArtboard id="dice-3" label="V3 · Bench com lançadores e histórico"   width={W} height={H}>{wrap(DiceV3)}</DCArtboard>
+      </DCSection>
+
       <DCSection id="toolbars" title="Toolbars" subtitle="6 padrões de organização para toolbars de ferramentas">
         <DCArtboard id="tb-9"  label="V9 · Abas com indicador inferior"        width={W} height={360}>{wrap(TbV9)}</DCArtboard>
         <DCArtboard id="tb-10" label="V10 · Breadcrumb + chips de filtro"       width={W} height={360}>{wrap(TbV10)}</DCArtboard>

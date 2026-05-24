@@ -8,7 +8,8 @@ export async function GET(
 	try {
 		const data = await getModelos(tipo as TipoVeiculo, codMarca);
 		return Response.json(data);
-	} catch {
+	} catch (e) {
+		console.error("FIPE getModelos error:", e);
 		return Response.json({ error: "Falha ao buscar modelos" }, { status: 500 });
 	}
 }

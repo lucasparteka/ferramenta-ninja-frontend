@@ -164,9 +164,9 @@ describe("WorkHoursCalculator - resumo semanal", () => {
 });
 
 describe("WorkHoursCalculator - painel de entrada", () => {
-	it("renderiza botão Salvar dia", () => {
+	it("renderiza botão de configuração da jornada", () => {
 		render(<WorkHoursCalculator />);
-		expect(screen.getByText("Salvar dia")).toBeInTheDocument();
+		expect(screen.getByLabelText("Configurar jornada")).toBeInTheDocument();
 	});
 
 	it("não renderiza botão Novo intervalo (feature futura)", () => {

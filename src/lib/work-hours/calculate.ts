@@ -365,10 +365,8 @@ export function calculateWeekResultV2(
 	);
 	const daysWorked = days.filter((d) => d.status === "worked").length;
 	const holidaysCount = days.filter((d) => d.status === "holiday").length;
-	const bankTotalMinutes = days.reduce(
-		(acc, d) => acc + (d.status === "worked" ? d.bankMinutes : 0),
-		0,
-	);
+	const bankTotalMinutes =
+		weeklyTotalMinutes > 0 ? weeklyTotalMinutes - weeklyTargetMinutes : 0;
 	const dailyAverageMinutes =
 		daysWorked > 0 ? Math.round(weeklyTotalMinutes / daysWorked) : 0;
 	const monthlyEstimateMinutes =

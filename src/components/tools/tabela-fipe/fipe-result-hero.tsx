@@ -1,10 +1,10 @@
 "use client";
 
-import { Bike, Car, Copy, Loader2, Truck } from "lucide-react";
+import { CarFront, Copy, Loader2, Motorbike, Truck } from "lucide-react";
 import { ResultSheet } from "@/components/shared/result-sheet";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import type { FipePrice, VehicleType } from "@/lib/fipe/client";
+import { cn } from "@/lib/utils";
 
 type FipeResultHeroProps = {
 	price?: FipePrice | null;
@@ -13,8 +13,8 @@ type FipeResultHeroProps = {
 };
 
 const VehicleIcon = {
-	carros: Car,
-	motos: Bike,
+	carros: CarFront,
+	motos: Motorbike,
 	caminhoes: Truck,
 };
 

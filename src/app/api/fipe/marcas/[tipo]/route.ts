@@ -8,7 +8,8 @@ export async function GET(
 	try {
 		const data = await getMarcas(tipo as TipoVeiculo);
 		return Response.json(data);
-	} catch {
+	} catch (e) {
+		console.error("FIPE getMarcas error:", e);
 		return Response.json({ error: "Falha ao buscar marcas" }, { status: 500 });
 	}
 }

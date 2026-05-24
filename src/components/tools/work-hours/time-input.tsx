@@ -19,10 +19,14 @@ type TimeInputProps = {
 	onChange: (value: string) => void;
 	accent?: boolean;
 	onComplete?: () => void;
+	maxHours?: number;
 };
 
 export const TimeInput = forwardRef<TimeInputHandle, TimeInputProps>(
-	function TimeInput({ label, value, onChange, accent, onComplete }, ref) {
+	function TimeInput(
+		{ label, value, onChange, accent, onComplete, maxHours = 23 },
+		ref,
+	) {
 		const uid = useId();
 		const hhRef = useRef<HTMLInputElement>(null);
 		const mmRef = useRef<HTMLInputElement>(null);
@@ -36,20 +40,22 @@ export const TimeInput = forwardRef<TimeInputHandle, TimeInputProps>(
 			},
 		}));
 
+		const hhMaxLength = maxHours >= 100 ? 3 : 2;
+
 		const handleHhChange = useCallback(
 			(e: React.ChangeEvent<HTMLInputElement>) => {
-				let val = e.target.value.replace(/\D/g, "").slice(0, 2);
-				if (val.length === 2) {
+				let val = e.target.value.replace(/\D/g, "").slice(0, hhMaxLength);
+				if (val.length >= 2) {
 					const num = Number.parseInt(val, 10);
-					if (num > 23) val = "23";
+					if (num > maxHours) val = String(maxHours);
 					onChange(`${val}:${mm}`);
 					mmRef.current?.focus();
 					mmRef.current?.select();
 				} else {
-					onChange(val.length === 0 ? "" : `${val}:${mm}`);
+					onChange(val.length === 0 ? (mm ? `:${mm}` : "") : `${val}:${mm}`);
 				}
 			},
-			[mm, onChange],
+			[mm, onChange, maxHours, hhMaxLength],
 		);
 
 		const handleMmChange = useCallback(
@@ -63,7 +69,7 @@ export const TimeInput = forwardRef<TimeInputHandle, TimeInputProps>(
 					// After completing MM, move to next TimeInput
 					onComplete?.();
 				} else {
-					onChange(val.length === 0 ? "" : `${hh}:${val}`);
+					onChange(val.length === 0 ? (hh ? `${hh}:` : "") : `${hh}:${val}`);
 				}
 			},
 			[hh, onChange, onComplete],
@@ -112,11 +118,14 @@ export const TimeInput = forwardRef<TimeInputHandle, TimeInputProps>(
 							id={`${uid}-hh`}
 							type="text"
 							inputMode="numeric"
-							maxLength={2}
+							maxLength={hhMaxLength}
 							value={hh}
 							onChange={handleHhChange}
 							onKeyDown={handleHhKeyDown}
-							className="w-10 shrink-0 bg-transparent text-center font-mono text-base font-semibold text-foreground outline-none [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+							className={
+								"shrink-0 bg-transparent text-center font-mono text-base font-semibold text-foreground outline-none [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none " +
+								(maxHours >= 100 ? "w-14" : "w-10")
+							}
 							placeholder="00"
 							autoComplete="off"
 						/>

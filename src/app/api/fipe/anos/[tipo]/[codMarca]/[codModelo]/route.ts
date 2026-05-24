@@ -10,7 +10,8 @@ export async function GET(
 	try {
 		const data = await getAnos(tipo as TipoVeiculo, codMarca, codModelo);
 		return Response.json(data);
-	} catch {
+	} catch (e) {
+		console.error("FIPE getAnos error:", e);
 		return Response.json({ error: "Falha ao buscar anos" }, { status: 500 });
 	}
 }

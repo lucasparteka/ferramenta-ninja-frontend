@@ -411,9 +411,9 @@ describe("calculateWeekResultV2", () => {
 		// 510 + 524 + 475 + 540 = 2049
 		expect(r.weeklyTotalMinutes).toBe(2049);
 		expect(r.weeklyTotalFormatted).toBe("34h 09min");
-		// banco: (510-480)+(524-480)+(475-480)+(540-480) = 30+44-5+60 = 129
-		expect(r.bankTotalMinutes).toBe(129);
-		expect(r.bankTotalFormatted).toBe("+2h 09min");
+		// banco semanal: 2049 - 2400(weeklyTarget) = -351
+		expect(r.bankTotalMinutes).toBe(-351);
+		expect(r.bankTotalFormatted).toBe("\u22125h 51min");
 		// média diária: 2049 / 4 ≈ 512
 		expect(r.dailyAverageMinutes).toBe(512);
 	});

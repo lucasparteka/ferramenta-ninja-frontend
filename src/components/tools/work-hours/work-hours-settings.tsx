@@ -1,15 +1,15 @@
 "use client";
 
 import { Settings } from "lucide-react";
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
 	Popover,
 	PopoverContent,
 	PopoverTrigger,
 } from "@/components/ui/popover";
+import { parseTime } from "@/lib/work-hours";
+import { TimeInput } from "./time-input";
 
 type WorkHoursSettingsProps = {
 	dailyTargetMinutes: number;
@@ -17,94 +17,80 @@ type WorkHoursSettingsProps = {
 	onUpdateSettings: (dailyMinutes: number, weeklyMinutes: number) => void;
 };
 
+function minutesToTimeString(minutes: number): string {
+	const h = Math.floor(minutes / 60);
+	const m = minutes % 60;
+	return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+}
+
 export function WorkHoursSettings({
 	dailyTargetMinutes,
 	weeklyTargetMinutes,
 	onUpdateSettings,
 }: WorkHoursSettingsProps) {
 	const [open, setOpen] = useState(false);
-	const [dailyHours, setDailyHours] = useState(
-		Math.floor(dailyTargetMinutes / 60),
+	const [dailyTime, setDailyTime] = useState(
+		minutesToTimeString(dailyTargetMinutes),
 	);
-	const [weeklyHours, setWeeklyHours] = useState(
-		Math.floor(weeklyTargetMinutes / 60),
+	const [weeklyTime, setWeeklyTime] = useState(
+		minutesToTimeString(weeklyTargetMinutes),
 	);
-
-	const handleSave = useCallback(() => {
-		onUpdateSettings(dailyHours * 60, weeklyHours * 60);
-		setOpen(false);
-	}, [dailyHours, weeklyHours, onUpdateSettings]);
 
 	return (
 		<Popover open={open} onOpenChange={setOpen}>
-			<PopoverTrigger>
-				<Button
-					variant="ghost"
-					size="icon-sm"
-					aria-label="Configurar jornada"
-					className="text-muted-foreground hover:text-foreground"
-				>
-					<Settings className="size-4" />
-				</Button>
+			<PopoverTrigger
+				render={
+					<Button
+						type="button"
+						variant="ghost"
+						size="sm"
+						aria-label="Configurar jornada"
+					/>
+				}
+			>
+				<Settings className="mr-1 size-3" />
+				Jornada
 			</PopoverTrigger>
-			<PopoverContent align="end" className="w-64 space-y-4">
+			<PopoverContent align="end" className="w-72 space-y-4">
 				<div className="space-y-1">
 					<h4 className="text-sm font-semibold text-foreground">
 						Jornada de trabalho
 					</h4>
 					<p className="text-xs text-muted-foreground">
-						Ajuste as metas diária e semanal de horas.
+						Ajuste as metas diária e semanal.
 					</p>
 				</div>
 
-				<div className="space-y-2">
-					<div className="space-y-1">
-						<Label htmlFor="daily-hours" className="text-xs">
-							Jornada diária (horas)
-						</Label>
-						<Input
-							id="daily-hours"
-							type="number"
-							min={1}
-							max={24}
-							value={dailyHours}
-							onChange={(e) =>
-								setDailyHours(
-									Math.max(
-										1,
-										Math.min(24, Number.parseInt(e.target.value, 10) || 0),
-									),
-								)
-							}
-							className="h-8"
-						/>
-					</div>
-					<div className="space-y-1">
-						<Label htmlFor="weekly-hours" className="text-xs">
-							Jornada semanal (horas)
-						</Label>
-						<Input
-							id="weekly-hours"
-							type="number"
-							min={1}
-							max={168}
-							value={weeklyHours}
-							onChange={(e) =>
-								setWeeklyHours(
-									Math.max(
-										1,
-										Math.min(168, Number.parseInt(e.target.value, 10) || 0),
-									),
-								)
-							}
-							className="h-8"
-						/>
-					</div>
+				<div className="space-y-3">
+					<TimeInput
+						label="Jornada diária"
+						value={dailyTime}
+						maxHours={24}
+						onChange={(v) => {
+							setDailyTime(v);
+							const minutes = parseTime(v);
+							if (minutes > 0)
+								onUpdateSettings(
+									minutes,
+									parseTime(weeklyTime) || weeklyTargetMinutes,
+								);
+						}}
+					/>
+					<TimeInput
+						label="Jornada semanal"
+						value={weeklyTime}
+						maxHours={168}
+						onChange={(v) => {
+							setWeeklyTime(v);
+							const minutes = parseTime(v);
+							if (minutes > 0)
+								onUpdateSettings(
+									parseTime(dailyTime) || dailyTargetMinutes,
+									minutes,
+								);
+						}}
+					/>
 				</div>
-
-				<Button size="sm" className="w-full" onClick={handleSave}>
-					Salvar
-				</Button>
 			</PopoverContent>
 		</Popover>
 	);

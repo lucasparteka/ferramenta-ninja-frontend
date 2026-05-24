@@ -10,6 +10,7 @@ export function WorkHoursCalculator() {
 	const {
 		state,
 		updateEntry,
+		updateSettings,
 		clearDay,
 		selectDate,
 		goToToday,
@@ -29,8 +30,10 @@ export function WorkHoursCalculator() {
 			<DailyEntryPane
 				entry={selectedEntry}
 				dailyTargetMinutes={state.dailyTargetMinutes}
+				weeklyTargetMinutes={state.weeklyTargetMinutes}
 				onUpdate={updateEntry}
 				onClear={clearDay}
+				onUpdateSettings={updateSettings}
 			/>
 			<WeekSummaryPane
 				entries={state.entries}

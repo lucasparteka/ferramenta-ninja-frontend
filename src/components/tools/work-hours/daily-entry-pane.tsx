@@ -1,7 +1,7 @@
 "use client";
 
-import { CalendarDays, Check, Save, Trash2 } from "lucide-react";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { CalendarDays, Trash2 } from "lucide-react";
+import { useMemo, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import type { WorkDayEntry } from "@/lib/work-hours";
 import {
@@ -11,16 +11,19 @@ import {
 } from "@/lib/work-hours";
 import { cn } from "@/lib/utils";
 import { TimeInput, type TimeInputHandle } from "./time-input";
+import { WorkHoursSettings } from "./work-hours-settings";
 
 type DailyEntryPaneProps = {
 	entry: WorkDayEntry;
 	dailyTargetMinutes: number;
+	weeklyTargetMinutes: number;
 	onUpdate: (
 		date: string,
 		field: keyof WorkDayEntry,
 		value: string | number,
 	) => void;
 	onClear: (date: string) => void;
+	onUpdateSettings: (dailyMinutes: number, weeklyMinutes: number) => void;
 };
 
 function formatDateHeader(dateStr: string): string {
@@ -59,8 +62,10 @@ function formatDateHeader(dateStr: string): string {
 export function DailyEntryPane({
 	entry,
 	dailyTargetMinutes,
+	weeklyTargetMinutes,
 	onUpdate,
 	onClear,
+	onUpdateSettings,
 }: DailyEntryPaneProps) {
 	const result = useMemo(
 		() => calculateDayResultV2(entry, dailyTargetMinutes),
@@ -71,28 +76,14 @@ export function DailyEntryPane({
 	const hasAnyTime = entry.in1 || entry.out1 || entry.in2 || entry.out2;
 	const showResult = hasAnyTime && result.totalMinutes > 0;
 
-	const [saved, setSaved] = useState(false);
-
 	const in1Ref = useRef<TimeInputHandle>(null);
 	const out1Ref = useRef<TimeInputHandle>(null);
 	const in2Ref = useRef<TimeInputHandle>(null);
 	const out2Ref = useRef<TimeInputHandle>(null);
 
-	// Build chain: after each TimeInput completes, focus the next
-	const focusOut1 = useCallback(() => {
-		out1Ref.current?.focus();
-	}, []);
-	const focusIn2 = useCallback(() => {
-		in2Ref.current?.focus();
-	}, []);
-	const focusOut2 = useCallback(() => {
-		out2Ref.current?.focus();
-	}, []);
-
-	const handleSave = useCallback(() => {
-		setSaved(true);
-		setTimeout(() => setSaved(false), 2000);
-	}, []);
+	const focusOut1 = () => out1Ref.current?.focus();
+	const focusIn2 = () => in2Ref.current?.focus();
+	const focusOut2 = () => out2Ref.current?.focus();
 
 	if (entry.isHoliday) {
 		return (
@@ -129,6 +120,11 @@ export function DailyEntryPane({
 					</span>
 				)}
 				<div className="hidden sm:block sm:flex-1" />
+				<WorkHoursSettings
+					dailyTargetMinutes={dailyTargetMinutes}
+					weeklyTargetMinutes={weeklyTargetMinutes}
+					onUpdateSettings={onUpdateSettings}
+				/>
 				<Button
 					variant="ghost"
 					size="sm"
@@ -178,58 +174,38 @@ export function DailyEntryPane({
 				{/* Desktop divider */}
 				<div className="hidden sm:block sm:h-[42px] sm:w-px sm:bg-border sm:self-center" />
 
-				{/* Result + save — aligned left, same row */}
-				<div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:gap-4">
-					<div className="flex flex-col gap-1">
-						<span className="text-[10.5px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">
-							Total do dia
+				{/* Result */}
+				<div className="flex flex-col gap-1">
+					<span className="text-[10.5px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">
+						Total do dia
+					</span>
+					<div className="flex flex-wrap items-baseline gap-2">
+						<span
+							className={cn(
+								"font-mono text-3xl font-bold tabular-nums tracking-tighter sm:text-4xl",
+								showResult ? "text-primary" : "text-muted-foreground/40",
+							)}
+						>
+							{showResult ? result.formatted : "\u2014"}
 						</span>
-						<div className="flex flex-wrap items-baseline gap-2">
+						{showResult && result.bankMinutes !== 0 && (
 							<span
 								className={cn(
-									"font-mono text-3xl font-bold tabular-nums tracking-tighter sm:text-4xl",
-									showResult ? "text-primary" : "text-muted-foreground/40",
+									"inline-flex h-5 items-center rounded-full px-2.5 text-[10.5px] font-semibold uppercase tracking-[0.02em]",
+									result.bankMinutes > 0
+										? "bg-success/10 text-success"
+										: "bg-destructive/10 text-destructive",
 								)}
 							>
-								{showResult ? result.formatted : "\u2014"}
+								{result.bankFormatted}
 							</span>
-							{showResult && result.bankMinutes !== 0 && (
-								<span
-									className={cn(
-										"inline-flex h-5 items-center rounded-full px-2.5 text-[10.5px] font-semibold uppercase tracking-[0.02em]",
-										result.bankMinutes > 0
-											? "bg-success/10 text-success"
-											: "bg-destructive/10 text-destructive",
-									)}
-								>
-									{result.bankFormatted}
-								</span>
-							)}
-							{showResult && result.breakMinutes > 0 && (
-								<span className="inline-flex h-5 items-center rounded-full bg-muted px-2.5 text-[10.5px] font-semibold uppercase tracking-[0.02em] text-muted-foreground">
-									Almoço: {result.breakFormatted}
-								</span>
-							)}
-						</div>
-					</div>
-					<Button
-						size="sm"
-						className="self-start"
-						onClick={handleSave}
-						disabled={!showResult}
-					>
-						{saved ? (
-							<>
-								<Check className="mr-1 size-3" />
-								Salvo
-							</>
-						) : (
-							<>
-								<Save className="mr-1 size-3" />
-								Salvar dia
-							</>
 						)}
-					</Button>
+						{showResult && result.breakMinutes > 0 && (
+							<span className="inline-flex h-5 items-center rounded-full bg-muted px-2.5 text-[10.5px] font-semibold uppercase tracking-[0.02em] text-muted-foreground">
+								Almoço: {result.breakFormatted}
+							</span>
+						)}
+					</div>
 				</div>
 			</div>
 		</div>

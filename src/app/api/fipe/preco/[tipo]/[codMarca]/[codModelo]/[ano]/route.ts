@@ -17,7 +17,8 @@ export async function GET(
 	try {
 		const data = await getPreco(tipo as TipoVeiculo, codMarca, codModelo, ano);
 		return Response.json(data);
-	} catch {
+	} catch (e) {
+		console.error("FIPE getPreco error:", e);
 		return Response.json(
 			{ error: "Falha ao consultar preço" },
 			{ status: 500 },

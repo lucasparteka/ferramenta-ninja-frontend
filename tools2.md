@@ -229,3 +229,4 @@ Todas as 20 ferramentas são 100% frontend-only:
   - `svgo` — SVG optimizer
 
 html to image
+criador de imagem opengraph

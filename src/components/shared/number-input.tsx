@@ -78,6 +78,8 @@ export function NumberInput({
 			id={id}
 			disabled={disabled}
 			aria-label={ariaLabel}
+			max={max}
+			maxLength={max}
 		/>
 	);
 }

@@ -20,6 +20,7 @@ import {
 	CornerDownLeft,
 	Crop,
 	Database,
+	Dices,
 	Diff,
 	File,
 	FileDown,
@@ -659,6 +660,14 @@ export const categories: ToolCategory[] = [
 				description: "Números aleatórios",
 				icon: Shuffle,
 				tags: ["aleatorio"],
+				intent: "generate",
+			},
+			{
+				name: "Girar Dado",
+				href: "/ferramentas/girar-dado",
+				description: "D6 virtual com animação 3D realista",
+				icon: Dices,
+				tags: ["aleatorio", "dado", "rpg"],
 				intent: "generate",
 			},
 			{

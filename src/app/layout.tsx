@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { Toaster } from "sonner";
+import { AdSenseScript } from "@/components/ads/adsense-script";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ThemeProvider } from "@/components/theme/theme-provider";
+import { ADSENSE_CLIENT, ADSENSE_ENABLED } from "@/lib/ads/config";
 import { organizationSchema, websiteSchema } from "@/lib/seo/jsonld";
 import "./globals.css";
 
@@ -60,6 +62,9 @@ export const metadata: Metadata = {
 			media: "(prefers-color-scheme: dark)",
 		},
 	],
+	...(ADSENSE_ENABLED && {
+		other: { "google-adsense-account": ADSENSE_CLIENT },
+	}),
 };
 
 export default function RootLayout({
@@ -82,6 +87,7 @@ export default function RootLayout({
 					<Footer />
 					<Toaster />
 				</ThemeProvider>
+				<AdSenseScript />
 			</body>
 		</html>
 	);

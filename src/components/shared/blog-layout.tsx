@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { AdSlot } from "@/components/ads/ad-slot";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { Separator } from "@/components/ui/separator";
+import { ADSENSE_SLOTS } from "@/lib/ads/config";
 import type { BlogPost } from "@/lib/data/blog-posts";
 import { findToolByHref } from "@/lib/data/tools";
 import { articleSchema, breadcrumbSchema } from "@/lib/seo/jsonld";
@@ -66,6 +68,12 @@ export function BlogLayout({ post, children }: BlogLayoutProps) {
 			<article className="prose-fn space-y-5 text-foreground">
 				{children}
 			</article>
+
+			<AdSlot
+				slot={ADSENSE_SLOTS.blog}
+				variant="in-article"
+				className="mt-12"
+			/>
 
 			{tools.length > 0 && (
 				<section className="mt-12 rounded-lg border border-primary/30 bg-primary/5 p-6">

@@ -30,6 +30,10 @@ jobs:
           tags: ghcr.io/${{ github.repository }}:latest
           build-args: |
             NEXT_PUBLIC_SITE_URL=${{ secrets.NEXT_PUBLIC_SITE_URL_PRODUCTION }}
+            NEXT_PUBLIC_ADSENSE_CLIENT=${{ vars.NEXT_PUBLIC_ADSENSE_CLIENT }}
+            NEXT_PUBLIC_ADSENSE_SLOT_TOOL=${{ vars.NEXT_PUBLIC_ADSENSE_SLOT_TOOL }}
+            NEXT_PUBLIC_ADSENSE_SLOT_CONTENT=${{ vars.NEXT_PUBLIC_ADSENSE_SLOT_CONTENT }}
+            NEXT_PUBLIC_ADSENSE_SLOT_BLOG=${{ vars.NEXT_PUBLIC_ADSENSE_SLOT_BLOG }}
 
       - name: Trigger Coolify deploy
         run: |

@@ -460,3 +460,8 @@
 		0 0 0 1px rgb(80 165 255 / 0.65),
 		0 0 0 4px rgb(80 165 255 / 0.12);
 }
+
+/* AdSense: esconde o bloco (e o rótulo "Publicidade") quando não há anúncio */
+.ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+	display: none;
+}

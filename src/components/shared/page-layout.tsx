@@ -1,4 +1,6 @@
+import { AdSlot } from "@/components/ads/ad-slot";
 import { JsonLd } from "@/components/seo/json-ld";
+import { ADSENSE_SLOTS } from "@/lib/ads/config";
 import { findCategoryByToolHref, findToolByHref } from "@/lib/data/tools";
 import {
 	type BreadcrumbItem,
@@ -30,6 +32,8 @@ type PageLayoutProps = {
 	faq?: FaqItem[];
 	relatedTools?: React.ReactNode;
 	extraContent?: React.ReactNode;
+	/** Desativa os blocos de anúncio desta página. */
+	hideAds?: boolean;
 };
 
 export function PageLayout({
@@ -41,6 +45,7 @@ export function PageLayout({
 	faq,
 	relatedTools,
 	extraContent,
+	hideAds = false,
 }: PageLayoutProps) {
 	const tool = toolHref ? findToolByHref(toolHref) : undefined;
 	const category = toolHref ? findCategoryByToolHref(toolHref) : undefined;
@@ -81,6 +86,10 @@ export function PageLayout({
 			</div>
 
 			<div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
+				{!hideAds && (
+					<AdSlot slot={ADSENSE_SLOTS.toolBottom} className="mt-10 max-w-4xl" />
+				)}
+
 				{toolHref && <CategoryToolsSection currentHref={toolHref} />}
 
 				{relatedTools && <div className="mt-12">{relatedTools}</div>}
@@ -89,6 +98,14 @@ export function PageLayout({
 					<div className="mt-12 space-y-8 text-muted-foreground">
 						{extraContent}
 					</div>
+				)}
+
+				{!hideAds && (extraContent || (faq && faq.length > 0)) && (
+					<AdSlot
+						slot={ADSENSE_SLOTS.content}
+						variant="in-article"
+						className="mt-12 max-w-3xl"
+					/>
 				)}
 
 				{faq && faq.length > 0 && <FaqSection items={faq} />}

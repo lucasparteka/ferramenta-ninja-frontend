@@ -42,7 +42,8 @@ export default function SobrePage() {
 				<ul className="list-disc space-y-2 pl-6 text-muted-foreground">
 					<li>
 						<strong className="text-foreground">Gratuito sempre.</strong> Sem
-						planos pagos, sem watermark, sem limite de uso.
+						planos pagos, sem watermark, sem limite de uso. O site é mantido por
+						anúncios do Google AdSense.
 					</li>
 					<li>
 						<strong className="text-foreground">Sem cadastro.</strong> Você não
@@ -50,8 +51,16 @@ export default function SobrePage() {
 					</li>
 					<li>
 						<strong className="text-foreground">Privacidade.</strong> Nossas
-						ferramentas rodam no navegador. Seus dados não são enviados para
-						servidores nem armazenados.
+						ferramentas rodam no navegador. O que você digita ou envia nelas não
+						é enviado para servidores nem armazenado. Detalhes sobre cookies e
+						anúncios estão na{" "}
+						<Link
+							href="/politica-de-privacidade"
+							className="text-primary underline"
+						>
+							política de privacidade
+						</Link>
+						.
 					</li>
 					<li>
 						<strong className="text-foreground">Direto ao ponto.</strong> Cada
